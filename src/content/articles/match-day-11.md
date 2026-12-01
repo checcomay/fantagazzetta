@@ -45,7 +45,7 @@ Una vittoria di misura per i ragazzi di Pellegrino, una boccata d’ossigeno dop
 <figure style="text-align: center; margin: 20px 0;">
     <video src="/videos/video11b.mp4" controls width="80%" style="border-radius: 8px;"></video>
     <figcaption>
-        
+        Alta tensione tra i tifosi dell'AC Picchia, in aperta contestazione contro la dirigenza.
     </figcaption>
 </figure>
 
