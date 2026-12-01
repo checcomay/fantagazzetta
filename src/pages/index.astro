@@ -410,7 +410,6 @@ const lastModifiedDate = formatUpdateDate(lastUpdates?.ranking);
   /* Allinea a sinistra la colonna Squadra */
   .standings-table th.team-col, .standings-table td.team-col {
     text-align: left;
-    padding-right: 18px;
   }
 
   .team-name-cell {
@@ -490,6 +489,10 @@ const lastModifiedDate = formatUpdateDate(lastUpdates?.ranking);
     .standings-table th.team-col, 
     .standings-table td.team-col { 
       min-width: 120px; 
+    }
+
+    .standings-table th.team-col, .standings-table td.team-col {
+      padding-right: 24px;
     }
 
     /* Allarga le prime tre colonne nella tabella dei giocatori */
