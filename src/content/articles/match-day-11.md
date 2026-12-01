@@ -36,7 +36,7 @@ Le cariche della polizia hanno riportato la calma.
 Una vittoria di misura per i ragazzi di Pellegrino, una boccata d’ossigeno dopo le difficoltà di inizio stagione utile ad abbandonare l’ultimo posto dove rimane impantanato l’AC Picchia. 
 
 <figure style="text-align: center; margin: 20px 0;">
-    <video src="/videos/video12b.mp4" controls width="80%" style="border-radius: 8px;"></video>
+    <video src="/videos/video11b.mp4" controls width="80%" style="border-radius: 8px;"></video>
     <figcaption>
         Alta tensione tra i tifosi dell'AC Picchia, in aperta contestazione contro la dirigenza.
     </figcaption>
