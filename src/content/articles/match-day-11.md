@@ -2,7 +2,7 @@
 title: "Qualcuno fermi il Joga Benito! Manita Caccurese, Bobcek dalla Serie B alle stelle. E venerdì si scrive la storia..."
 subtitle: "La capolista imbattuta sale a 31 punti passeggiando contro un Real Pisellini in inferiorità numerica, mentre la Caccurese resta in scia travolgendo 5-0 il Tettenham con lo show di Malen; spettacolo anche nel 5-2 del Sacara sul Tattulu firmato dalla clamorosa tripletta all'esordio da titolare dello slovacco Bobcek, e tensione alle stelle nella vittoria di misura dei Sup sull'AC Picchia."
 author: "Giampiero Macrì"
-matchday: "10ª Giornata"
+matchday: "11ª Giornata"
 publishDate: 2026-12-01
 bestPlayer: "Bobcek"
 worstPlayer: "Caprile"
@@ -19,16 +19,16 @@ Un **5-0** firmato manco a dirlo dalla coppia Malen-Soulè, completa il pokeriss
 Tra gli ospiti si salvano Svilar e Mora. 
 Muani verso una multa e la squalifica dopo l’espulsione per condotta violenta.
 
-L’altra partita ricca di gol è quella tra il Sacara (12) e il Tattulu (16): stavolta il protagonista della partita è lo slovacco Bobcek capace di realizzare una tripletta nella sua prima partita dall’inizio. 
-Un talento sconosciuto pescato quest’estate nella serie B polacca dagli osservatori del Pronto Spesa. Douvikas prova a rimettere in partita la sua squadra, ma Susic e e Kristovic la richiudono. 
-Rabiot nel finale rende meno amaro il risultato. Finisce **5-2**.
-
 <figure style="text-align: center; margin: 20px 0;">
-    <video src="/videos/video11a.mov" controls width="80%" style="border-radius: 8px;"></video>
+    <video src="/videos/video11a.mp4" controls width="80%" style="border-radius: 8px;"></video>
     <figcaption>
         Il tesserato del Tettenham Kolo Muani si allena per la prossima sfida di campionato.
     </figcaption>
 </figure>
+
+L’altra partita ricca di gol è quella tra il Sacara (12) e il Tattulu (16): stavolta il protagonista della partita è lo slovacco Bobcek capace di realizzare una tripletta nella sua prima partita dall’inizio. 
+Un talento sconosciuto pescato quest’estate nella serie B polacca dagli osservatori del Pronto Spesa. Douvikas prova a rimettere in partita la sua squadra, ma Susic e e Kristovic la richiudono. 
+Rabiot nel finale rende meno amaro il risultato. Finisce **5-2**.
 
 In coda 3 punti pesantissimi dei Sup (10) contro l’AC Picchia in un match condizionato dalla paura di perdere. 
 La tensione si avvertiva anche sugli spalti dove un nutrito gruppo di supporters arrivati da Sogliano per contestare il presidente Cadamo si sono resi protagonisti di tafferugli e lanci di petardi. 
