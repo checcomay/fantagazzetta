@@ -318,19 +318,28 @@ const topGoalkeepers = getTopByRole('P', 3);
       <h2 class="main-title">PRONOSTICI DELLA SETTIMANA</h2>
       <p class="subtitle">Quote, probabilità e analisi avanzate per schierare la formazione perfetta</p>
       
-      <!-- BADGE STATO MERCATO (APERTO / CHIUSO) GESTITO DA CLIENT JS -->
+      <!-- BADGE STATO MERCATO (APERTO / CHIUSO) -->
       <div class="market-status-bar">
         <span id="market-status-badge" class="market-pill">Caricamento stato quote...</span>
       </div>
 
       <p class="update-timestamp">Ultimo aggiornamento dati xFM: <strong>{formattedLastUpdate}</strong></p>
 
+      <!-- PULSANTE QUOTE ANTEPOST -->
+      <!-- 
+      <p>
+        C'è da sistemare che le quote fornite sono aleatorie e cambiano ogni volta che viene aggiornata la pagina;
+        è necessario aggiornare questi valori non appena viene calcolata la giornata (aggiungere al Makefile) e 
+        salvarli in un file .json (ad es. antepost.json) che contiene tutte queste informazioni e che vengono
+        caricate staticamente lato client.
+      </p>
       <div class="antepost-cta-wrapper">
         <a href="/antepost" class="antepost-cta-btn">
           <span>🏆 Quote antepost campionato</span>
           <span class="cta-arrow">→</span>
         </a>
       </div>
+      -->
     </div>
 
     <!-- BANNER BLOCCO QUOTE (QUANDO CHIUSO O LIVE) -->
