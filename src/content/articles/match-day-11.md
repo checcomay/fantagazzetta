@@ -27,8 +27,15 @@ Muani verso una multa e la squalifica dopo l’espulsione per condotta violenta.
 </figure>
 
 L’altra partita ricca di gol è quella tra il Sacara (12) e il Tattulu (16): stavolta il protagonista della partita è lo slovacco Bobcek capace di realizzare una tripletta nella sua prima partita dall’inizio. 
-Un talento sconosciuto pescato quest’estate nella serie B polacca dagli osservatori del Pronto Spesa. Douvikas prova a rimettere in partita la sua squadra, ma Susic e e Kristovic la richiudono. 
+Un talento sconosciuto pescato quest’estate nella serie B polacca dagli osservatori del Pronto Spesa. Douvikas prova a rimettere in partita la sua squadra, ma Susic e Kristovic la richiudono. 
 Rabiot nel finale rende meno amaro il risultato. Finisce **5-2**.
+
+<figure style="text-align: center; margin: 20px 0;">
+    <video src="/videos/video11c.mp4" controls width="80%" style="border-radius: 8px;"></video>
+    <figcaption>
+        Pioggia di gol in casa Pronto Spesa! Krstovic e Bobcek trascinano la squadra e corrono a festeggiare insieme al presidente Mandorino.
+    </figcaption>
+</figure>
 
 In coda 3 punti pesantissimi dei Sup (10) contro l’AC Picchia in un match condizionato dalla paura di perdere. 
 La tensione si avvertiva anche sugli spalti dove un nutrito gruppo di supporters arrivati da Sogliano per contestare il presidente Cadamo si sono resi protagonisti di tafferugli e lanci di petardi. 
@@ -38,7 +45,7 @@ Una vittoria di misura per i ragazzi di Pellegrino, una boccata d’ossigeno dop
 <figure style="text-align: center; margin: 20px 0;">
     <video src="/videos/video11b.mp4" controls width="80%" style="border-radius: 8px;"></video>
     <figcaption>
-        Alta tensione tra i tifosi dell'AC Picchia, in aperta contestazione contro la dirigenza.
+        
     </figcaption>
 </figure>
 
