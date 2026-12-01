@@ -1,0 +1,820 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import calendarData from '../data/calendar.json';
+import xFMsData from '../data/xFMs.json';
+import lastUpdates from '../data/last_updates.json';
+
+// ============================================================================
+// 1. METADATI AGGIORNAMENTO (da last_updates.json)
+// ============================================================================
+const rawDate = lastUpdates?.calendar || lastUpdates?.xfm;
+const formattedLastUpdate = rawDate
+  ? new Date(rawDate).toLocaleDateString('it-IT', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  : 'Non disponibile';
+
+// ============================================================================
+// 2. ESTRAZIONE CLASSIFICA ATTUALE E STATISTICHE STORICHE DA calendar.json
+// ============================================================================
+const allRounds = calendarData.rounds || [];
+const playedRounds = allRounds.filter((r) => r.matches.some((m) => m.played));
+const remainingRounds = allRounds.filter((r) => r.matches.some((m) => !m.played));
+
+const teamNamesSet = new Set();
+for (const r of allRounds) {
+  for (const m of r.matches) {
+    if (m.home) teamNamesSet.add(m.home.trim());
+    if (m.away) teamNamesSet.add(m.away.trim());
+  }
+}
+const teamNames = Array.from(teamNamesSet);
+const numTeams = teamNames.length;
+
+// Mappa xFM attuale della rosa (usata per la prossima giornata immediata + 15% segnale forza rosa)
+const teamXfmMap = new Map();
+for (const t of xFMsData || []) {
+  teamXfmMap.set(t.fantasy_team.toLowerCase().trim(), t.projected_top11_score ?? 71.0);
+}
+
+// Stato attuale reale per ciascuna fantasquadra
+const currentStats = {};
+for (const name of teamNames) {
+  currentStats[name] = {
+    name,
+    points: 0,
+    totalFantaPoints: 0,
+    scores: []
+  };
+}
+
+const allLeagueScores = [];
+
+for (const r of playedRounds) {
+  for (const m of r.matches) {
+    if (!m.played) continue;
+
+    const home = currentStats[m.home.trim()];
+    const away = currentStats[m.away.trim()];
+    if (!home || !away) continue;
+
+    const hPts = Number(m.home_points) || 0;
+    const aPts = Number(m.away_points) || 0;
+
+    if (hPts > 0) {
+      home.scores.push(hPts);
+      home.totalFantaPoints += hPts;
+      allLeagueScores.push(hPts);
+    }
+    if (aPts > 0) {
+      away.scores.push(aPts);
+      away.totalFantaPoints += aPts;
+      allLeagueScores.push(aPts);
+    }
+
+    if (m.score && m.score.includes('-')) {
+      const [hGoals, aGoals] = m.score.split('-').map(Number);
+      if (hGoals > aGoals) home.points += 3;
+      else if (aGoals > hGoals) away.points += 3;
+      else {
+        home.points += 1;
+        away.points += 1;
+      }
+    }
+  }
+}
+
+// Media e Deviazione Standard globale di lega (fallback 72.0 / 8.2 se campionato appena iniziato)
+const leagueMean =
+  allLeagueScores.length > 0
+    ? allLeagueScores.reduce((a, b) => a + b, 0) / allLeagueScores.length
+    : 72.0;
+
+const leagueStd =
+  allLeagueScores.length > 5
+    ? Math.sqrt(
+        allLeagueScores.reduce((acc, s) => acc + Math.pow(s - leagueMean, 2), 0) /
+          allLeagueScores.length
+      )
+    : 8.2;
+
+// Calcolo forza strutturale (Shrinkage Bayesiano verso la media di lega + piccolo peso xFM)
+const PRIOR_WEIGHT_GAMES = 6; // Regolarizzazione: evita stime estreme con poche giornate giocate
+const teamModels = {};
+
+for (const name of teamNames) {
+  const st = currentStats[name];
+  const n = st.scores.length;
+  const rawMean = n > 0 ? st.totalFantaPoints / n : leagueMean;
+
+  // Media regolarizzata (Empirical Bayes)
+  const shrunkHistoricalMean =
+    (n * rawMean + PRIOR_WEIGHT_GAMES * leagueMean) / (n + PRIOR_WEIGHT_GAMES);
+
+  // Deviazione standard regolarizzata (tra 6.5 e 10.5)
+  let shrunkStd = leagueStd;
+  if (n >= 4) {
+    const teamVar = st.scores.reduce((acc, s) => acc + Math.pow(s - rawMean, 2), 0) / n;
+    const teamStd = Math.sqrt(teamVar);
+    shrunkStd = (n * teamStd + PRIOR_WEIGHT_GAMES * leagueStd) / (n + PRIOR_WEIGHT_GAMES);
+    shrunkStd = Math.max(6.5, Math.min(10.5, shrunkStd));
+  }
+
+  const currentXfm = teamXfmMap.get(name.toLowerCase().trim()) ?? shrunkHistoricalMean;
+
+  // Forza per le giornate future (85% andamento storico regolarizzato + 15% forza rosa xFM)
+  const longTermMean = shrunkHistoricalMean * 0.85 + currentXfm * 0.15;
+
+  teamModels[name] = {
+    name,
+    rawMean: n > 0 ? rawMean : currentXfm,
+    nextRoundMean: currentXfm,   // Per la prossima giornata immediata usa xFMs.json
+    longTermMean,                // Per tutte le giornate successive usa la forza strutturale
+    std: shrunkStd
+  };
+}
+
+// ============================================================================
+// 3. CAMPIONAMENTO GAMMA TRASLATA (MARSAGLIA-TSANG) + MONTE CARLO STAGIONALE
+// ============================================================================
+function randomNormal() {
+  const u1 = Math.random() || 1e-9;
+  const u2 = Math.random();
+  return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+}
+
+function sampleGamma(shape, scale) {
+  if (shape < 1) {
+    const u = Math.random() || 1e-9;
+    return sampleGamma(shape + 1, scale) * Math.pow(u, 1.0 / shape);
+  }
+  const d = shape - 1.0 / 3.0;
+  const c = 1.0 / Math.sqrt(9.0 * d);
+  while (true) {
+    const x = randomNormal();
+    let v = 1.0 + c * x;
+    if (v <= 0) continue;
+    v = v * v * v;
+    const u = Math.random() || 1e-9;
+    if (u < 1.0 - 0.0331 * (x * x) * (x * x)) {
+      return d * v * scale;
+    }
+    if (Math.log(u) < 0.5 * x * x + d * (1.0 - v + Math.log(v))) {
+      return d * v * scale;
+    }
+  }
+}
+
+// Genera un fantapunteggio realistico con asimmetria positiva (pavimento a 48 punti)
+function sampleFantaScore(mean, std, floor = 48.0) {
+  const shiftedMean = Math.max(5.0, mean - floor);
+  const variance = Math.max(9.0, std * std);
+  const shape = (shiftedMean * shiftedMean) / variance;
+  const scale = variance / shiftedMean;
+  return floor + sampleGamma(shape, scale);
+}
+
+// Conversione Fantapunti -> Gol ufficiali di lega (66 = 1 gol, poi ogni 6 punti)
+function fantaPointsToGoals(score) {
+  if (score < 66) return 0;
+  return Math.floor((score - 60) / 6);
+}
+
+// Prepara l'elenco delle partite ancora da disputare (marcando quelle della prossima giornata)
+const nextRoundNumber = remainingRounds[0]?.round ?? null;
+const unplayedFixtures = [];
+for (const r of remainingRounds) {
+  for (const m of r.matches) {
+    if (!m.played && m.home && m.away) {
+      unplayedFixtures.push({
+        home: m.home.trim(),
+        away: m.away.trim(),
+        isImmediateNext: r.round === nextRoundNumber
+      });
+    }
+  }
+}
+
+const SIMULATIONS = 5000;
+const simAggregates = {};
+for (const name of teamNames) {
+  simAggregates[name] = {
+    scudettoCount: 0,
+    top3Count: 0,
+    lastPlaceCount: 0,
+    totalFinalPoints: 0,
+    totalFinalRank: 0
+  };
+}
+
+// Esecuzione delle 5.000 simulazioni dell'intero campionato residuo
+for (let sim = 0; sim < SIMULATIONS; sim++) {
+  const simTable = {};
+  for (const name of teamNames) {
+    simTable[name] = {
+      name,
+      points: currentStats[name].points,
+      fantaTotal: currentStats[name].totalFantaPoints
+    };
+  }
+
+  for (const fix of unplayedFixtures) {
+    const hModel = teamModels[fix.home];
+    const aModel = teamModels[fix.away];
+    if (!hModel || !aModel) continue;
+
+    const hMean = fix.isImmediateNext ? hModel.nextRoundMean : hModel.longTermMean;
+    const aMean = fix.isImmediateNext ? aModel.nextRoundMean : aModel.longTermMean;
+
+    const hScore = sampleFantaScore(hMean, hModel.std);
+    const aScore = sampleFantaScore(aMean, aModel.std);
+
+    const hGoals = fantaPointsToGoals(hScore);
+    const aGoals = fantaPointsToGoals(aScore);
+
+    simTable[fix.home].fantaTotal += hScore;
+    simTable[fix.away].fantaTotal += aScore;
+
+    if (hGoals > aGoals) {
+      simTable[fix.home].points += 3;
+    } else if (aGoals > hGoals) {
+      simTable[fix.away].points += 3;
+    } else {
+      simTable[fix.home].points += 1;
+      simTable[fix.away].points += 1;
+    }
+  }
+
+  // Classifica finale della simulazione (Spareggio: Punti Classifica -> Somma Fantapunti)
+  const ranked = Object.values(simTable).sort((a, b) => {
+    if (b.points !== a.points) return b.points - a.points;
+    return b.fantaTotal - a.fantaTotal;
+  });
+
+  ranked.forEach((entry, idx) => {
+    const rank = idx + 1;
+    const agg = simAggregates[entry.name];
+    agg.totalFinalPoints += entry.points;
+    agg.totalFinalRank += rank;
+
+    if (rank === 1) agg.scudettoCount++;
+    if (rank <= 3) agg.top3Count++;
+    if (rank === numTeams) agg.lastPlaceCount++;
+  });
+}
+
+// ============================================================================
+// 4. CONVERSIONE IN QUOTE STILE SNAI (ALLIBRAMENTO ANTEPOST ~8%)
+// ============================================================================
+function probToAntepostOdd(prob) {
+  if (prob <= 0.001) return '1000';
+  if (prob >= 0.995) return '1.01';
+
+  const marginedProb = Math.min(0.985, Math.max(0.002, prob * 1.08));
+  const rawOdd = 1 / marginedProb;
+
+  let step;
+  if (rawOdd < 2.0) step = 0.01;
+  else if (rawOdd < 3.0) step = 0.05;
+  else if (rawOdd < 6.0) step = 0.1;
+  else if (rawOdd < 12.0) step = 0.25;
+  else if (rawOdd < 25.0) step = 0.5;
+  else if (rawOdd < 100.0) step = 1;
+  else step = 5;
+
+  const rounded = Math.round(rawOdd / step) * step;
+  return String(Number(rounded.toFixed(2)));
+}
+
+const antepostRows = teamNames.map((name) => {
+  const agg = simAggregates[name];
+  const st = currentStats[name];
+  const model = teamModels[name];
+
+  const pScudetto = agg.scudettoCount / SIMULATIONS;
+  const pTop3 = agg.top3Count / SIMULATIONS;
+  const pLast = agg.lastPlaceCount / SIMULATIONS;
+
+  return {
+    team: name,
+    currentPoints: st.points,
+    avgFantaPoints: model.rawMean.toFixed(1),
+    projectedPoints: (agg.totalFinalPoints / SIMULATIONS).toFixed(1),
+    expectedRank: (agg.totalFinalRank / SIMULATIONS).toFixed(1),
+    probs: {
+      scudetto: Number((pScudetto * 100).toFixed(1)),
+      top3: Number((pTop3 * 100).toFixed(1)),
+      last: Number((pLast * 100).toFixed(1))
+    },
+    odds: {
+      scudetto: probToAntepostOdd(pScudetto),
+      top3: probToAntepostOdd(pTop3),
+      last: probToAntepostOdd(pLast)
+    }
+  };
+});
+
+// Ordina per probabilità di scudetto (e poi per punti proiettati)
+antepostRows.sort((a, b) => {
+  if (b.probs.scudetto !== a.probs.scudetto) return b.probs.scudetto - a.probs.scudetto;
+  return Number(b.projectedPoints) - Number(a.projectedPoints);
+});
+
+const scudettoFavorite = antepostRows[0];
+const top3Safe = [...antepostRows].sort((a, b) => b.probs.top3 - a.probs.top3)[0];
+const woodenSpoonRisk = [...antepostRows].sort((a, b) => b.probs.last - a.probs.last)[0];
+
+function getTeamLogo(teamName) {
+  if (!teamName) return '/logos/default.png';
+  return `/logos/${teamName}.png`;
+}
+---
+
+<BaseLayout pageTitle="Quote Antepost — Scudetto, Podio e Cucchiaio">
+  <div class="antepost-container">
+
+    <div class="top-nav-back">
+      <a href="/odds" class="back-btn">← Torna alle quote di giornata</a>
+    </div>
+
+    <div class="header-section">
+      <div class="season-badge">
+        Giornate giocate: {playedRounds.length} / {allRounds.length} • Restano {remainingRounds.length} turni
+      </div>
+      <h2 class="main-title">QUOTE ANTEPOST CAMPIONATO</h2>
+      <p class="subtitle">Proiezioni scudetto, top 3 e ultimo posto</p>
+      <p class="update-timestamp">Ultimo aggiornamento dati: <strong>{formattedLastUpdate}</strong></p>
+    </div>
+
+    <!-- CARD RIASSUNTIVE IN EVIDENZA -->
+    {antepostRows.length > 0 && (
+      <section class="highlights-grid">
+        <div class="highlight-card gold">
+          <div class="hl-tag">🏆 FAVORITA SCUDETTO</div>
+          <div class="hl-team">
+            <img src={getTeamLogo(scudettoFavorite.team)} alt={scudettoFavorite.team} class="hl-logo" onerror="this.style.display='none'" />
+            <span>{scudettoFavorite.team}</span>
+          </div>
+          <div class="hl-metrics">
+            <span class="hl-prob">{scudettoFavorite.probs.scudetto}%</span>
+            <span class="hl-odd">Quota <strong>{scudettoFavorite.odds.scudetto}</strong></span>
+          </div>
+        </div>
+
+        <div class="highlight-card blue">
+          <div class="hl-tag">🥇 PIÙ SICURA DEL PODIO (TOP 3)</div>
+          <div class="hl-team">
+            <img src={getTeamLogo(top3Safe.team)} alt={top3Safe.team} class="hl-logo" onerror="this.style.display='none'" />
+            <span>{top3Safe.team}</span>
+          </div>
+          <div class="hl-metrics">
+            <span class="hl-prob">{top3Safe.probs.top3}%</span>
+            <span class="hl-odd">Quota <strong>{top3Safe.odds.top3}</strong></span>
+          </div>
+        </div>
+
+        <div class="highlight-card red">
+          <div class="hl-tag">🥄 RISCHIO CUCCHIAIO DI LEGNO</div>
+          <div class="hl-team">
+            <img src={getTeamLogo(woodenSpoonRisk.team)} alt={woodenSpoonRisk.team} class="hl-logo" onerror="this.style.display='none'" />
+            <span>{woodenSpoonRisk.team}</span>
+          </div>
+          <div class="hl-metrics">
+            <span class="hl-prob">{woodenSpoonRisk.probs.last}%</span>
+            <span class="hl-odd">Quota <strong>{woodenSpoonRisk.odds.last}</strong></span>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- TABELLONE QUOTE ANTEPOST -->
+    <section class="board-section">
+      <div class="section-header">
+        <h3>📊 LAVAGNA ANTEPOST DI LEGA</h3>
+        <span class="model-note">Modello Monte Carlo ibrido (gamma traslata • media lega {leagueMean.toFixed(1)}, σ = {leagueStd.toFixed(1)})</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="antepost-table">
+          <thead>
+            <tr>
+              <th class="col-team">Squadra</th>
+              <th class="col-num" title="Punti attuali in classifica">Pt Att.</th>
+              <th class="col-num" title="Punti finali stimati a fine stagione">Pt Prev.</th>
+              <th class="col-num" title="Fanta Media attuale per giornata">FM</th>
+              <th class="col-odd">🏆 Scudetto (1°)</th>
+              <th class="col-odd">🏅 Top 3 (Podio)</th>
+              <th class="col-odd">🥄 Ultimo ({numTeams}°)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {antepostRows.map((row, idx) => (
+              <tr>
+                <td class="team-cell">
+                  <span class="rank-pill">{idx + 1}</span>
+                  <img src={getTeamLogo(row.team)} alt={row.team} class="team-logo-sm" onerror="this.style.display='none'" />
+                  <div class="team-meta">
+                    <span class="team-name">{row.team}</span>
+                    <div class="mini-bar-track" title={`Scudetto: ${row.probs.scudetto}% | Top 3: ${row.probs.top3}%`}>
+                      <div class="mini-bar-top3" style={`width: ${row.probs.top3}%`}></div>
+                      <div class="mini-bar-scudetto" style={`width: ${row.probs.scudetto}%`}></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="num-cell"><strong>{row.currentPoints}</strong></td>
+                <td class="num-cell projected">{row.projectedPoints}</td>
+                <td class="num-cell fm-cell">{row.avgFantaPoints}</td>
+
+                <td class="odd-cell">
+                  <div class="odd-box odd-scudetto" title={`Probabilità Scudetto: ${row.probs.scudetto}%`}>
+                    <span class="odd-val">{row.odds.scudetto}</span>
+                    <span class="odd-pct">{row.probs.scudetto}%</span>
+                  </div>
+                </td>
+
+                <td class="odd-cell">
+                  <div class="odd-box odd-top3" title={`Probabilità Podio (Prime 3): ${row.probs.top3}%`}>
+                    <span class="odd-val">{row.odds.top3}</span>
+                    <span class="odd-pct">{row.probs.top3}%</span>
+                  </div>
+                </td>
+
+                <td class="odd-cell">
+                  <div class="odd-box odd-last" title={`Probabilità Ultimo Posto: ${row.probs.last}%`}>
+                    <span class="odd-val">{row.odds.last}</span>
+                    <span class="odd-pct">{row.probs.last}%</span>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NOTA METODOLOGICA -->
+    <section class="methodology-box">
+      <h4>🧠 Come vengono calcolate le quote Antepost?</h4>
+      <p>
+        A differenza delle quote di singola giornata (che dipendono da squalifiche e avversari di questo weekend), le proiezioni di fine stagione simulano <strong>5.000 volte l'intero calendario rimanente</strong> scontro diretto per scontro diretto. La prossima giornata immediata utilizza la proiezione <code>xFM</code> della rosa, mentre tutti i turni successivi combinano l'andamento storico regolarizzato (<em>Shrinkage Bayesiano</em> verso la media di lega) con una <strong>distribuzione Gamma Traslata</strong> per rispettare la naturale asimmetria dei bonus del Fantacalcio.
+      </p>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .antepost-container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 20px 15px 40px;
+    font-family: 'Helvetica', 'Arial', sans-serif;
+  }
+
+  .top-nav-back {
+    margin-bottom: 16px;
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 7px 14px;
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .back-btn:hover {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+    transform: translateX(-2px);
+  }
+
+  .header-section {
+    text-align: center;
+    border-bottom: 3px solid #111;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+  .season-badge {
+    display: inline-block;
+    background: #111;
+    color: #f39c12;
+    font-weight: 800;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.8px;
+  }
+  .main-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #111;
+    margin: 0 0 8px 0;
+  }
+  .subtitle {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: #c0392b;
+    font-size: 1.15rem;
+    margin: 0 0 8px 0;
+  }
+  .update-timestamp {
+    font-size: 0.82rem;
+    color: #666;
+    margin: 0;
+  }
+
+  /* CARD IN EVIDENZA */
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .highlight-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-top: 4px solid #111;
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  .highlight-card.gold { border-top-color: #f39c12; }
+  .highlight-card.blue { border-top-color: #2980b9; }
+  .highlight-card.red { border-top-color: #c0392b; }
+
+  .hl-tag {
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #666;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+  }
+  .hl-team {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #111;
+    margin-bottom: 12px;
+  }
+  .hl-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+  .hl-metrics {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 10px;
+  }
+  .hl-prob {
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: #111;
+  }
+  .hl-odd {
+    font-size: 0.85rem;
+    color: #555;
+    background: #f8f9fa;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+  }
+
+  /* TABELLONE */
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-left: 5px solid #c0392b;
+    padding-left: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .section-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #111;
+  }
+  .model-note {
+    font-size: 0.8rem;
+    color: #777;
+    font-style: italic;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+  .antepost-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+  }
+  .antepost-table thead th {
+    background: #1e272e;
+    color: #fff;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .antepost-table thead th.col-team {
+    text-align: left;
+    padding-left: 16px;
+  }
+  .antepost-table tbody tr {
+    border-bottom: 1px solid #eee;
+  }
+  .antepost-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .antepost-table tbody tr:hover {
+    background: #fafafa;
+  }
+
+  .team-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px 12px 16px;
+  }
+  .rank-pill {
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #888;
+    width: 18px;
+    text-align: center;
+  }
+  .team-logo-sm {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+  .team-meta {
+    flex: 1;
+    min-width: 140px;
+  }
+  .team-name {
+    display: block;
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: #111;
+    margin-bottom: 4px;
+  }
+  .mini-bar-track {
+    position: relative;
+    height: 5px;
+    background: #ececec;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .mini-bar-top3 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: #85c1e9;
+  }
+  .mini-bar-scudetto {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: #f39c12;
+  }
+
+  .num-cell {
+    text-align: center;
+    font-size: 0.92rem;
+    color: #333;
+    padding: 10px 8px;
+  }
+  .num-cell.projected {
+    font-weight: 800;
+    color: #2c3e50;
+  }
+  .num-cell.fm-cell {
+    color: #666;
+  }
+
+  .odd-cell {
+    text-align: center;
+    padding: 8px 10px;
+  }
+  .odd-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+  }
+  .odd-box:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+  }
+
+  .odd-scudetto {
+    background: #1e272e;
+    color: #fff;
+    border-bottom: 3px solid #f39c12;
+  }
+  .odd-scudetto .odd-pct {
+    color: #f39c12;
+  }
+
+  .odd-top3 {
+    background: #f8f9fa;
+    color: #111;
+    border: 1px solid #d5dbe0;
+    border-bottom: 3px solid #2980b9;
+  }
+  .odd-top3 .odd-pct {
+    color: #2980b9;
+  }
+
+  .odd-last {
+    background: #fff5f5;
+    color: #111;
+    border: 1px solid #f5c6cb;
+    border-bottom: 3px solid #c0392b;
+  }
+  .odd-last .odd-pct {
+    color: #c0392b;
+  }
+
+  .odd-val {
+    font-size: 1.02rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .odd-pct {
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* BOX METODOLOGICO */
+  .methodology-box {
+    margin-top: 32px;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #2c3e50;
+    border-radius: 6px;
+    padding: 16px 20px;
+    color: #444;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .methodology-box h4 {
+    margin: 0 0 8px 0;
+    color: #111;
+    font-size: 0.98rem;
+  }
+  .methodology-box p {
+    margin: 0;
+  }
+
+  @media (max-width: 820px) {
+    .highlights-grid {
+      grid-template-columns: 1fr;
+    }
+    .main-title {
+      font-size: 1.8rem;
+    }
+    .subtitle {
+      font-size: 1rem;
+    }
+  }
+</style>

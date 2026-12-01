@@ -12,7 +12,7 @@ image: "/images/image8.jpg"
 
 Nell’ottava giornata la capolista Joga non riesce a fare bottino nel match casalingo contro il Tattulu (14) di mister Parisi senior, interrompendo la *striscia di vittorie consecutive* (7 un record negli ultimi 5 campionati). 
 Al solito gol di Varela e della mezzala Calò ha risposto per gli ospiti Rabiot oltre ad un insuperabile Skorupsky.
-Nel finale Dragusin e Rowe falliscono il coplaccio. Finisce **2-2**. 
+Nel finale Dragusin e Rowe falliscono il colpaccio. Finisce **2-2**. 
 
 <figure style="text-align: center; margin: 20px 0;">
     <video src="/videos/video8a.mp4" controls width="80%" style="border-radius: 8px;"></video>
