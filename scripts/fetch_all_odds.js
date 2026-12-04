@@ -6,6 +6,7 @@ import dotenv from 'dotenv';
 import stringSimilarity from 'string-similarity';
 
 import { PlayerMatcher, normalizeTeamName } from './utils/player_matcher.js';
+import { recordDataUpdate } from './utils/update_tracker.js';
 
 // Configurazione variabili d'ambiente (.env) e risoluzione percorsi
 dotenv.config();
@@ -17,7 +18,7 @@ const API_KEY = process.env.ODDS_API_KEY;
 const SPORT_KEY = 'soccer_italy_serie_a';
 const BASE_URL = 'https://api.the-odds-api.com/v4';
 
-// Usiamo una sola regione ('us') per evitare di moltiplicare il costo dei crediti per ogni mercato richiesto
+// Usa una sola regione ('us') per evitare di moltiplicare il costo dei crediti per ogni mercato richiesto
 const REGIONS = 'us';
 const ODDS_FORMAT = 'decimal';
 
@@ -26,8 +27,8 @@ const PLAYER_MARKETS = [
   'player_goal_scorer_anytime', // Gol nei 90 minuti (almeno 1 gol)
   'player_goals',               // Linee Over/Under gol giocatore (usato per Over 1.5 = Doppietta e Over 0.5 = Gol)
   'player_assists',             // Assist giocatore (Yes oppure Over 0.5)
-  'player_to_receive_card'      // Cartellino giocatore (Ammonizione / Giallo)
-  // 'player_to_receive_red_card' // Opzionale: decommenta per estrarre anche i cartellini rossi (+1 credito/match)
+  'player_to_receive_card',     // Cartellino giocatore (Ammonizione / Giallo)
+  //'player_to_receive_red_card', // Opzionale: decommenta per estrarre anche i cartellini rossi (+1 credito/match)
 ];
 
 // Mercato per i gol totali segnati dalla singola squadra (usato per calcolare i gol subiti dai portieri)
@@ -622,6 +623,8 @@ async function main() {
       fs.writeFile(OUTPUT_PLAYERS_PATH, JSON.stringify(finalPlayersOutput, null, 2), 'utf-8'),
       fs.writeFile(OUTPUT_GK_PATH, JSON.stringify(finalGkOutput, null, 2), 'utf-8')
     ]);
+
+    recordDataUpdate('odds');
 
     console.log(`\n✅ Operazione completata con successo!`);
     console.log(`   ⚽ Salvati ${finalPlayersOutput.length} giocatori di movimento in ${OUTPUT_PLAYERS_PATH}`);

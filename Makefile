@@ -15,14 +15,15 @@ CALENDAR_FILE := $(DOWNLOADS)/Calendario_Campionato-2026-27.xlsx
 # Risolve dinamicamente il file più recente delle rose esportate
 ROSTERS_FILE := $(shell ls -t $(DOWNLOADS)/\'fantamacri-26-27_rosters_*.csv 2>/dev/null | head -n 1)
 
-.PHONY: all update-all info sync-readme squads stats ranking bets pre-match odds lineups xfm logos calendar dev build git clean-downloads help
+.PHONY: all update-all info sync-readme squads stats ranking bets pre-match odds lineups xfm \
+		antepost logos calendar dev build git clean-downloads help
 
 # Imposta update-all come target di default se digiti solo "make"
 .DEFAULT_GOAL := update-all
 
 ##@ 🔄 Pipeline post-giornata / roster
 
-update-all: stats ranking calendar bets ## [Default] Aggiorna stats, classifica, calendario e schedine
+update-all: stats ranking calendar bets antepost ## [DEFAULT] Aggiorna stats, classifica, calendario e schedine
 	@echo "✅ Tutti i dati della lega Fantamacrì sono stati aggiornati con successo!"
 
 stats: ## Aggiorna statistiche giocatori da Understat
@@ -58,7 +59,7 @@ bets: ## Calcola le schedine ancora in corso
 
 ##@ 🎯 Pipeline pre-match (quote & titolarità)
 
-pre-match: odds lineups xfm ## Esegue in cascata: odds, lineups, xfm
+pre-match: odds lineups xfm antepost ## Esegue in cascata: odds, lineups, xfm, antepost
 	@echo "🎯 Pipeline pre-partita completata!"
 
 odds: ## Estrae quote giocatori e portieri (The Odds API)
@@ -69,9 +70,13 @@ lineups: ## Scraping probabili formazioni da Fantacalcio.it
 	@echo "🌐 Scraping probabili formazioni da Fantacalcio.it..."
 	node scripts/get_indices.js
 
-xfm: ## Calcola Expected Fantavoto (xFM) ponderato
+xfm: ## Calcola il fantavoto atteso (xFM) ponderato
 	@echo "📈 Calcolo Expected Fantavoto (xFM) per tutte le fanta-squadre..."
 	node scripts/calculate_xFM.js
+
+antepost: ## Calcolo quote antepost (Scudetto, Top 3, Ultimo Posto)
+	@echo "🏆 Calcolo quote Antepost campionato (10.000 simulazioni Monte Carlo)..."
+	node scripts/calculate_antepost.js
 
 ##@ ⚙️  Configurazione & utility
 

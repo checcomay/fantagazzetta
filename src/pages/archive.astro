@@ -8,7 +8,7 @@ import archiveData from '../data/archive.json';
 // Resteranno comunque visibili nelle classifiche delle stagioni precedenti.
 // =========================================================================
 const COACH_BLACKLIST = [
-  'Maurizio'
+  'Maurizio',
 ];
 
 const normalizedBlacklist = new Set(
@@ -184,7 +184,7 @@ const topAvgPoints =
             {topWinners.length > 0 ? topWinners.map((c) => c.nome).join(' • ') : 'Nessuno'}
           </div>
           <div class="record-stat">
-            {maxOri} {maxOri === 1 ? 'Scudetto' : 'Scudetti'}
+            {maxOri} {maxOri === 1 ? 'scudetto' : 'scudetti'}
           </div>
         </div>
 
@@ -195,7 +195,7 @@ const topAvgPoints =
             {topPodiums.length > 0 ? topPodiums.map((c) => c.nome).join(' • ') : 'Nessuno'}
           </div>
           <div class="record-stat">
-            {maxPodi} {maxPodi === 1 ? 'Podio' : 'Podi'} in carriera
+            {maxPodi} {maxPodi === 1 ? 'podio' : 'podi'} in carriera
           </div>
         </div>
 
@@ -235,7 +235,7 @@ const topAvgPoints =
           <thead>
             <tr>
               <th>#</th>
-              <th class="left-col">Allenatore & storico squadre</th>
+              <th class="left-col">Allenatore</th>
               <th data-sort="ori" class="sortable active-sort" title="Ordina per Titoli (1° posto)">🥇 1° ↕</th>
               <th data-sort="argenti" class="sortable" title="Ordina per 2° posto">🥈 2° ↕</th>
               <th data-sort="bronzi" class="sortable" title="Ordina per 3° posto">🥉 3° ↕</th>

@@ -123,7 +123,18 @@ node scripts/calculate_xFM.js
 
 *Nota:* Con il comando **`make pre-match`** tutti e quattro i passaggi vengono eseguiti automaticamente in sequenza.
 
-### 🏟️ 7. Modifica logo o colori squadra
+### 🏆 7. Calcolo Quote Antepost Campionato (`antepost.json`)
+
+* **Quando eseguirlo:** Dopo aver aggiornato il calendario del martedì (`make calendar`) e/o dopo aver generato i nuovi `xFM` del venerdì/sabato (`make pre-match`).
+* **Cosa fa:** Esegue 10.000 simulazioni Monte Carlo (distribuzione Gamma Traslata + Shrinkage Bayesiano) su tutte le giornate non ancora giocate di `calendar.json`, congelando le quote in `src/data/antepost.json`. 
+Lo script verifica automaticamente `last_updates.json` e `betting_window.json`: se `xFMs.json` appartiene alla giornata appena conclusa, lo ignora e calcola le quote usando il 100% dei dati storici.
+* **Comando:**
+```bash
+node scripts/calculate_antepost.js
+```
+*Output:* `src/data/antepost.json`.
+
+### 🏟️ 8. Modifica logo o colori squadra
 
 * **Quando eseguirlo:** Se viene aggiornata l'immagine di un logo in `public/`.
 * **Comando:**
