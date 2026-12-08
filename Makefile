@@ -16,7 +16,7 @@ CALENDAR_FILE := $(DOWNLOADS)/Calendario_Campionato-2026-27.xlsx
 ROSTERS_FILE := $(shell ls -t $(DOWNLOADS)/\'fantamacri-26-27_rosters_*.csv 2>/dev/null | head -n 1)
 
 .PHONY: all update-all info sync-readme squads stats ranking bets pre-match odds lineups xfm \
-		antepost logos calendar dev build git clean-downloads help
+		antepost bets-active bets-all logos calendar dev build git clean-downloads help
 
 # Imposta update-all come target di default se digiti solo "make"
 .DEFAULT_GOAL := update-all
@@ -103,6 +103,15 @@ squads: ## Genera squadre e rose (da listone + CSV rose)
 sync-readme: ## Sincronizza i link nel README.md
 	@node scripts/sync-readme.js
 	@echo "README.md aggiornato con i dati di $(LEAGUE_NAME)"
+
+
+bets-active: ## Visualizza solo le schedine ancora in corso su Supabase
+	@echo "⏳ Recupero schedine ancora in corso..."
+	node scripts/list_bets.js --active
+
+bets-all: ## Visualizza lo storico completo di tutte le schedine
+	@echo "🎟️ Recupero storico completo di tutte le schedine..."
+	node scripts/list_bets.js --all
 
 logos: ## Genera la palette colori dai loghi
 	@echo "🎨 Generazione colori dai loghi..."

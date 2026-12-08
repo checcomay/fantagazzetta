@@ -426,34 +426,34 @@
         {
           "home": "Fc Tattulu",
           "away": "Real Pisellini Cf",
-          "score": "-",
-          "home_points": 0,
-          "away_points": 0,
-          "played": false
+          "score": "0-1",
+          "home_points": 58,
+          "away_points": 69.5,
+          "played": true
         },
         {
           "home": "sup",
           "away": "SACARA TEAM",
-          "score": "-",
-          "home_points": 0,
-          "away_points": 0,
-          "played": false
+          "score": "0-3",
+          "home_points": 62,
+          "away_points": 80,
+          "played": true
         },
         {
           "home": "Ac Picchia",
           "away": "TETTENHAM",
-          "score": "-",
-          "home_points": 0,
-          "away_points": 0,
-          "played": false
+          "score": "2-1",
+          "home_points": 76.5,
+          "away_points": 66.5,
+          "played": true
         },
         {
           "home": "Joga Benito",
           "away": "AS CaccuRese",
-          "score": "-",
-          "home_points": 0,
-          "away_points": 0,
-          "played": false
+          "score": "1-0",
+          "home_points": 67.5,
+          "away_points": 65,
+          "played": true
         }
       ]
     },
@@ -1487,10 +1487,10 @@
         "serie_a_round": 14,
         "is_home": true,
         "opponent": "Real Pisellini Cf",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "0-1",
+        "team_points": 58,
+        "opponent_points": 69.5,
+        "played": true
       },
       {
         "round": 13,
@@ -1849,10 +1849,10 @@
         "serie_a_round": 14,
         "is_home": true,
         "opponent": "AS CaccuRese",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "1-0",
+        "team_points": 67.5,
+        "opponent_points": 65,
+        "played": true
       },
       {
         "round": 13,
@@ -2211,10 +2211,10 @@
         "serie_a_round": 14,
         "is_home": false,
         "opponent": "Fc Tattulu",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "0-1",
+        "team_points": 69.5,
+        "opponent_points": 58,
+        "played": true
       },
       {
         "round": 13,
@@ -2573,10 +2573,10 @@
         "serie_a_round": 14,
         "is_home": true,
         "opponent": "TETTENHAM",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "2-1",
+        "team_points": 76.5,
+        "opponent_points": 66.5,
+        "played": true
       },
       {
         "round": 13,
@@ -2935,10 +2935,10 @@
         "serie_a_round": 14,
         "is_home": false,
         "opponent": "sup",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "0-3",
+        "team_points": 80,
+        "opponent_points": 62,
+        "played": true
       },
       {
         "round": 13,
@@ -3297,10 +3297,10 @@
         "serie_a_round": 14,
         "is_home": false,
         "opponent": "Joga Benito",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "1-0",
+        "team_points": 65,
+        "opponent_points": 67.5,
+        "played": true
       },
       {
         "round": 13,
@@ -3659,10 +3659,10 @@
         "serie_a_round": 14,
         "is_home": true,
         "opponent": "SACARA TEAM",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "0-3",
+        "team_points": 62,
+        "opponent_points": 80,
+        "played": true
       },
       {
         "round": 13,
@@ -4021,10 +4021,10 @@
         "serie_a_round": 14,
         "is_home": false,
         "opponent": "Ac Picchia",
-        "score": "-",
-        "team_points": 0,
-        "opponent_points": 0,
-        "played": false
+        "score": "2-1",
+        "team_points": 66.5,
+        "opponent_points": 76.5,
+        "played": true
       },
       {
         "round": 13,

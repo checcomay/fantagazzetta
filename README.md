@@ -39,6 +39,8 @@ Usa questi comandi dalla root del progetto:
 ### Utility e Configurazione
 - **`make sync-readme`**: Rigenera e sincronizza il README.md con i dati presenti in `league.config.json`.
 - **`make logos`**: Estrae la palette cromatica dai loghi delle squadre e salva `team_colors.json`.
+- **`make bets-active`**: Mostra da terminale tutte le schedine ancora `in_corso` su Supabase, con il dettaglio degli eventi e l'esposizione potenziale complessiva.
+- **`make bets-all`**: Mostra lo storico completo di tutte le schedine (in corso, vinte e perse) con riepilogo di puntate e vincite.
 - **`make clean-downloads`**: Rimuove i file XLSX/CSV temporanei scaricati in `~/Downloads`.
 - **`make dev`**: Avvia il server locale di Astro.
 
@@ -94,7 +96,7 @@ node scripts/evaluate_bets.js
 ```
 *Output:* modifica del database ed invio delle schedine via e-mail.
 
-### 🎯 6. Pipeline previsionale quote & titolarità (pre-match)
+### 🎯 6. Pipeline previsionale quote & titolarità (`pre-match`)
 
 Questa suite prepara l'analisi della giornata in arrivo per consigliare chi schierare.
 
@@ -114,7 +116,7 @@ node scripts/get_indeces.js
 ```
 *Output:* `src/data/prob_indeces.json`.
 
-3. **Calcolo Expected Fantavoto ($xFM$) (`scripts/calculate_xFM.js`):**
+3. **Calcolo fantavoto attesa ($xFM$) (`scripts/calculate_xFM.js`):**
 Incrocia tutti i dati precedenti applicando il modello a base voto 6.0, ponderando i bonus/malus attesi (gol **+3**, doppietta **+3**, assist **+1**, giallo **-0.5**, rosso **-1**, autogol **-2**, clean sheet portiere **+1**) e la probabilità di voto dalla titolarità.
 ```bash
 node scripts/calculate_xFM.js
@@ -123,7 +125,7 @@ node scripts/calculate_xFM.js
 
 *Nota:* Con il comando **`make pre-match`** tutti e quattro i passaggi vengono eseguiti automaticamente in sequenza.
 
-### 🏆 7. Calcolo Quote Antepost Campionato (`antepost.json`)
+### 🏆 7. Calcolo quote antepost del campionato (`antepost.json`)
 
 * **Quando eseguirlo:** Dopo aver aggiornato il calendario del martedì (`make calendar`) e/o dopo aver generato i nuovi `xFM` del venerdì/sabato (`make pre-match`).
 * **Cosa fa:** Esegue 10.000 simulazioni Monte Carlo (distribuzione Gamma Traslata + Shrinkage Bayesiano) su tutte le giornate non ancora giocate di `calendar.json`, congelando le quote in `src/data/antepost.json`. 
@@ -134,7 +136,19 @@ node scripts/calculate_antepost.js
 ```
 *Output:* `src/data/antepost.json`.
 
-### 🏟️ 8. Modifica logo o colori squadra
+### 🎟️ 8. Riepilogo delle schedine (`list_bets.js`)
+
+- **Quando eseguirlo:** In qualsiasi momento per monitorare le giocate aperte prima del calcolo post-giornata o consultare lo storico completo delle schedine degli iscritti.
+- **Cosa fa:** Interroga la tabella `iscritti` su Supabase, aggrega le schedine ordinate per giornata e stato (`⏳ IN CORSO`, `✅ VINTA`, `❌ PERSA`) e stampa un riepilogo di crediti puntati, vincite ed esposizione aperta.
+- **Comandi:**
+```bash
+  node scripts/list_bets.js --active                  # make bets-active (solo in corso)
+  node scripts/list_bets.js --all                     # make bets-all (tutte le schedine)
+  node scripts/list_bets.js --all --round=15          # filtra per giornata di lega
+  node scripts/list_bets.js --active --user=mario     # filtra per nome o email utente
+```
+
+### 🏟️ 9. Modifica logo o colori squadra
 
 * **Quando eseguirlo:** Se viene aggiornata l'immagine di un logo in `public/`.
 * **Comando:**

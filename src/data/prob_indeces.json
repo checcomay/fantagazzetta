@@ -1,5 +1,140 @@
 [
   {
+    "id": "7181",
+    "nome": "Wesley",
+    "ruolo": "D",
+    "squadra_fanta": "Real Pisellini Cf",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "4436",
+    "nome": "Cambiaghi",
+    "ruolo": "C",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_serie_a": "Bologna",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "2296",
+    "nome": "Mancini",
+    "ruolo": "D",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "5858",
+    "nome": "Ferguson",
+    "ruolo": "C",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_serie_a": "Bologna",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "4433",
+    "nome": "Zortea",
+    "ruolo": "D",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_serie_a": "Bologna",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "4998",
+    "nome": "Molina N.",
+    "ruolo": "D",
+    "squadra_fanta": "Joga Benito",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "2167",
+    "nome": "Orsolini",
+    "ruolo": "C",
+    "squadra_fanta": "Joga Benito",
+    "squadra_serie_a": "Bologna",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "7556",
+    "nome": "Mora",
+    "ruolo": "C",
+    "squadra_fanta": "TETTENHAM",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "5841",
+    "nome": "Svilar",
+    "ruolo": "P",
+    "squadra_fanta": "TETTENHAM",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "309",
+    "nome": "Dybala",
+    "ruolo": "A",
+    "squadra_fanta": "TETTENHAM",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "6572",
+    "nome": "Castro S.",
+    "ruolo": "A",
+    "squadra_fanta": "Fc Tattulu",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "133",
+    "nome": "Skorupski",
+    "ruolo": "P",
+    "squadra_fanta": "Fc Tattulu",
+    "squadra_serie_a": "Bologna",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "2765",
+    "nome": "Odgaard",
+    "ruolo": "C",
+    "squadra_fanta": "sup",
+    "squadra_serie_a": "Bologna",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "779",
+    "nome": "Cristante",
+    "ruolo": "C",
+    "squadra_fanta": "sup",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 100,
+    "status": "titolare"
+  },
+  {
+    "id": "7240",
+    "nome": "Siebert",
+    "ruolo": "D",
+    "squadra_fanta": "Real Pisellini Cf",
+    "squadra_serie_a": "Lecce",
+    "probabilita_titolare": 90,
+    "status": "titolare"
+  },
+  {
     "id": "6646",
     "nome": "Adams C.",
     "ruolo": "A",
@@ -153,29 +288,11 @@
     "status": "titolare"
   },
   {
-    "id": "5734",
-    "nome": "Soulè",
-    "ruolo": "A",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Roma",
-    "probabilita_titolare": 90,
-    "status": "titolare"
-  },
-  {
     "id": "2766",
     "nome": "Zaniolo",
     "ruolo": "C",
     "squadra_fanta": "AS CaccuRese",
     "squadra_serie_a": "Udinese",
-    "probabilita_titolare": 90,
-    "status": "titolare"
-  },
-  {
-    "id": "2296",
-    "nome": "Mancini",
-    "ruolo": "D",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Roma",
     "probabilita_titolare": 90,
     "status": "titolare"
   },
@@ -216,29 +333,11 @@
     "status": "titolare"
   },
   {
-    "id": "5858",
-    "nome": "Ferguson",
-    "ruolo": "C",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Bologna",
-    "probabilita_titolare": 90,
-    "status": "titolare"
-  },
-  {
     "id": "5838",
     "nome": "Birindelli",
     "ruolo": "D",
     "squadra_fanta": "SACARA TEAM",
     "squadra_serie_a": "Monza",
-    "probabilita_titolare": 90,
-    "status": "titolare"
-  },
-  {
-    "id": "4433",
-    "nome": "Zortea",
-    "ruolo": "D",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Bologna",
     "probabilita_titolare": 90,
     "status": "titolare"
   },
@@ -324,6 +423,15 @@
     "status": "titolare"
   },
   {
+    "id": "2814",
+    "nome": "Provedel",
+    "ruolo": "P",
+    "squadra_fanta": "Joga Benito",
+    "squadra_serie_a": "Inter",
+    "probabilita_titolare": 90,
+    "status": "titolare"
+  },
+  {
     "id": "2134",
     "nome": "Falcone",
     "ruolo": "P",
@@ -383,15 +491,6 @@
     "ruolo": "C",
     "squadra_fanta": "TETTENHAM",
     "squadra_serie_a": "Milan",
-    "probabilita_titolare": 90,
-    "status": "titolare"
-  },
-  {
-    "id": "5841",
-    "nome": "Svilar",
-    "ruolo": "P",
-    "squadra_fanta": "TETTENHAM",
-    "squadra_serie_a": "Roma",
     "probabilita_titolare": 90,
     "status": "titolare"
   },
@@ -495,29 +594,11 @@
     "status": "titolare"
   },
   {
-    "id": "133",
-    "nome": "Skorupski",
-    "ruolo": "P",
-    "squadra_fanta": "Fc Tattulu",
-    "squadra_serie_a": "Bologna",
-    "probabilita_titolare": 90,
-    "status": "titolare"
-  },
-  {
     "id": "6956",
     "nome": "Solet",
     "ruolo": "D",
     "squadra_fanta": "sup",
     "squadra_serie_a": "Udinese",
-    "probabilita_titolare": 90,
-    "status": "titolare"
-  },
-  {
-    "id": "6151",
-    "nome": "Perrone",
-    "ruolo": "C",
-    "squadra_fanta": "sup",
-    "squadra_serie_a": "Como",
     "probabilita_titolare": 90,
     "status": "titolare"
   },
@@ -603,38 +684,29 @@
     "status": "titolare"
   },
   {
-    "id": "7181",
-    "nome": "Wesley",
-    "ruolo": "D",
-    "squadra_fanta": "Real Pisellini Cf",
-    "squadra_serie_a": "Roma",
-    "probabilita_titolare": 85,
-    "status": "titolare"
-  },
-  {
-    "id": "4436",
-    "nome": "Cambiaghi",
+    "id": "5791",
+    "nome": "Frendrup",
     "ruolo": "C",
     "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Bologna",
-    "probabilita_titolare": 85,
-    "status": "titolare"
-  },
-  {
-    "id": "6977",
-    "nome": "Otoa",
-    "ruolo": "D",
-    "squadra_fanta": "Fc Tattulu",
     "squadra_serie_a": "Genoa",
     "probabilita_titolare": 85,
     "status": "titolare"
   },
   {
-    "id": "779",
-    "nome": "Cristante",
+    "id": "5982",
+    "nome": "Spence",
+    "ruolo": "D",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_serie_a": "Inter",
+    "probabilita_titolare": 85,
+    "status": "titolare"
+  },
+  {
+    "id": "152",
+    "nome": "Zielinski",
     "ruolo": "C",
-    "squadra_fanta": "sup",
-    "squadra_serie_a": "Roma",
+    "squadra_fanta": "Joga Benito",
+    "squadra_serie_a": "Inter",
     "probabilita_titolare": 85,
     "status": "titolare"
   },
@@ -653,15 +725,6 @@
     "ruolo": "D",
     "squadra_fanta": "Real Pisellini Cf",
     "squadra_serie_a": "Udinese",
-    "probabilita_titolare": 80,
-    "status": "titolare"
-  },
-  {
-    "id": "2764",
-    "nome": "Martinez L.",
-    "ruolo": "A",
-    "squadra_fanta": "Real Pisellini Cf",
-    "squadra_serie_a": "Inter",
     "probabilita_titolare": 80,
     "status": "titolare"
   },
@@ -693,15 +756,6 @@
     "status": "titolare"
   },
   {
-    "id": "5791",
-    "nome": "Frendrup",
-    "ruolo": "C",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Genoa",
-    "probabilita_titolare": 80,
-    "status": "titolare"
-  },
-  {
     "id": "4479",
     "nome": "Elmas",
     "ruolo": "C",
@@ -711,29 +765,11 @@
     "status": "titolare"
   },
   {
-    "id": "4317",
-    "nome": "N'Dicka",
-    "ruolo": "D",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Roma",
-    "probabilita_titolare": 80,
-    "status": "titolare"
-  },
-  {
     "id": "1852",
     "nome": "Spinazzola",
     "ruolo": "D",
     "squadra_fanta": "AS CaccuRese",
     "squadra_serie_a": "Napoli",
-    "probabilita_titolare": 80,
-    "status": "titolare"
-  },
-  {
-    "id": "2814",
-    "nome": "Provedel",
-    "ruolo": "P",
-    "squadra_fanta": "Joga Benito",
-    "squadra_serie_a": "Inter",
     "probabilita_titolare": 80,
     "status": "titolare"
   },
@@ -756,11 +792,29 @@
     "status": "titolare"
   },
   {
+    "id": "6966",
+    "nome": "Butez",
+    "ruolo": "P",
+    "squadra_fanta": "Real Pisellini Cf",
+    "squadra_serie_a": "Como",
+    "probabilita_titolare": 75,
+    "status": "titolare"
+  },
+  {
     "id": "4973",
     "nome": "McKennie",
     "ruolo": "C",
     "squadra_fanta": "Real Pisellini Cf",
     "squadra_serie_a": "Juventus",
+    "probabilita_titolare": 75,
+    "status": "titolare"
+  },
+  {
+    "id": "2764",
+    "nome": "Martinez L.",
+    "ruolo": "A",
+    "squadra_fanta": "Real Pisellini Cf",
+    "squadra_serie_a": "Inter",
     "probabilita_titolare": 75,
     "status": "titolare"
   },
@@ -774,29 +828,20 @@
     "status": "titolare"
   },
   {
-    "id": "5982",
-    "nome": "Spence",
-    "ruolo": "D",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Inter",
-    "probabilita_titolare": 75,
-    "status": "titolare"
-  },
-  {
-    "id": "152",
-    "nome": "Zielinski",
+    "id": "7126",
+    "nome": "Baturina",
     "ruolo": "C",
-    "squadra_fanta": "Joga Benito",
-    "squadra_serie_a": "Inter",
+    "squadra_fanta": "Fc Tattulu",
+    "squadra_serie_a": "Como",
     "probabilita_titolare": 75,
     "status": "titolare"
   },
   {
-    "id": "309",
-    "nome": "Dybala",
-    "ruolo": "A",
-    "squadra_fanta": "TETTENHAM",
-    "squadra_serie_a": "Roma",
+    "id": "6977",
+    "nome": "Otoa",
+    "ruolo": "D",
+    "squadra_fanta": "Fc Tattulu",
+    "squadra_serie_a": "Genoa",
     "probabilita_titolare": 75,
     "status": "titolare"
   },
@@ -810,15 +855,6 @@
     "status": "titolare"
   },
   {
-    "id": "6966",
-    "nome": "Butez",
-    "ruolo": "P",
-    "squadra_fanta": "Real Pisellini Cf",
-    "squadra_serie_a": "Como",
-    "probabilita_titolare": 70,
-    "status": "titolare"
-  },
-  {
     "id": "6727",
     "nome": "Couto",
     "ruolo": "D",
@@ -828,11 +864,20 @@
     "status": "titolare"
   },
   {
-    "id": "7126",
-    "nome": "Baturina",
+    "id": "7070",
+    "nome": "Sucic P.",
     "ruolo": "C",
-    "squadra_fanta": "Fc Tattulu",
-    "squadra_serie_a": "Como",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_serie_a": "Inter",
+    "probabilita_titolare": 70,
+    "status": "titolare"
+  },
+  {
+    "id": "2606",
+    "nome": "Modric",
+    "ruolo": "C",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_serie_a": "Milan",
     "probabilita_titolare": 70,
     "status": "titolare"
   },
@@ -846,12 +891,12 @@
     "status": "ballottaggio"
   },
   {
-    "id": "7240",
-    "nome": "Siebert",
-    "ruolo": "D",
-    "squadra_fanta": "Real Pisellini Cf",
-    "squadra_serie_a": "Lecce",
-    "probabilita_titolare": 60,
+    "id": "6151",
+    "nome": "Perrone",
+    "ruolo": "C",
+    "squadra_fanta": "sup",
+    "squadra_serie_a": "Como",
+    "probabilita_titolare": 65,
     "status": "ballottaggio"
   },
   {
@@ -882,15 +927,6 @@
     "status": "ballottaggio"
   },
   {
-    "id": "6678",
-    "nome": "Liberali",
-    "ruolo": "C",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Como",
-    "probabilita_titolare": 60,
-    "status": "ballottaggio"
-  },
-  {
     "id": "5840",
     "nome": "Olivera",
     "ruolo": "D",
@@ -900,13 +936,31 @@
     "status": "panchina"
   },
   {
-    "id": "7070",
-    "nome": "Sucic P.",
+    "id": "5734",
+    "nome": "Soulè",
+    "ruolo": "A",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 60,
+    "status": "panchina"
+  },
+  {
+    "id": "5585",
+    "nome": "Malen",
+    "ruolo": "A",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 60,
+    "status": "panchina"
+  },
+  {
+    "id": "6908",
+    "nome": "Atta",
     "ruolo": "C",
     "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Inter",
+    "squadra_serie_a": "Fiorentina",
     "probabilita_titolare": 60,
-    "status": "ballottaggio"
+    "status": "panchina"
   },
   {
     "id": "5172",
@@ -918,6 +972,15 @@
     "status": "panchina"
   },
   {
+    "id": "254",
+    "nome": "Dimarco",
+    "ruolo": "D",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_serie_a": "Inter",
+    "probabilita_titolare": 60,
+    "status": "ballottaggio"
+  },
+  {
     "id": "6320",
     "nome": "Doekhi",
     "ruolo": "D",
@@ -927,13 +990,13 @@
     "status": "ballottaggio"
   },
   {
-    "id": "7556",
-    "nome": "Mora",
+    "id": "1870",
+    "nome": "Barella",
     "ruolo": "C",
-    "squadra_fanta": "TETTENHAM",
-    "squadra_serie_a": "Roma",
+    "squadra_fanta": "Joga Benito",
+    "squadra_serie_a": "Inter",
     "probabilita_titolare": 60,
-    "status": "panchina"
+    "status": "ballottaggio"
   },
   {
     "id": "5800",
@@ -950,6 +1013,15 @@
     "ruolo": "A",
     "squadra_fanta": "Fc Tattulu",
     "squadra_serie_a": "Lecce",
+    "probabilita_titolare": 60,
+    "status": "panchina"
+  },
+  {
+    "id": "7203",
+    "nome": "Jashari",
+    "ruolo": "C",
+    "squadra_fanta": "Fc Tattulu",
+    "squadra_serie_a": "Milan",
     "probabilita_titolare": 60,
     "status": "panchina"
   },
@@ -996,16 +1068,16 @@
     "squadra_fanta": "sup",
     "squadra_serie_a": "Bologna",
     "probabilita_titolare": 60,
-    "status": "ballottaggio"
+    "status": "panchina"
   },
   {
-    "id": "7071",
-    "nome": "Esposito F.P.",
-    "ruolo": "A",
-    "squadra_fanta": "Ac Picchia",
-    "squadra_serie_a": "Inter",
-    "probabilita_titolare": 55,
-    "status": "ballottaggio"
+    "id": "184",
+    "nome": "Bernardeschi",
+    "ruolo": "C",
+    "squadra_fanta": "sup",
+    "squadra_serie_a": "Bologna",
+    "probabilita_titolare": 60,
+    "status": "panchina"
   },
   {
     "id": "6884",
@@ -1026,6 +1098,33 @@
     "status": "panchina"
   },
   {
+    "id": "2816",
+    "nome": "Di Lorenzo",
+    "ruolo": "D",
+    "squadra_fanta": "Ac Picchia",
+    "squadra_serie_a": "Napoli",
+    "probabilita_titolare": 55,
+    "status": "ballottaggio"
+  },
+  {
+    "id": "6678",
+    "nome": "Liberali",
+    "ruolo": "C",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_serie_a": "Como",
+    "probabilita_titolare": 55,
+    "status": "ballottaggio"
+  },
+  {
+    "id": "6202",
+    "nome": "Beukema",
+    "ruolo": "D",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_serie_a": "Napoli",
+    "probabilita_titolare": 55,
+    "status": "ballottaggio"
+  },
+  {
     "id": "5589",
     "nome": "Konè M.",
     "ruolo": "C",
@@ -1035,38 +1134,11 @@
     "status": "panchina"
   },
   {
-    "id": "5585",
-    "nome": "Malen",
-    "ruolo": "A",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Roma",
-    "probabilita_titolare": 55,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "4807",
-    "nome": "Hermoso",
-    "ruolo": "D",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Roma",
-    "probabilita_titolare": 55,
-    "status": "ballottaggio"
-  },
-  {
     "id": "5641",
     "nome": "Chalobah T.",
     "ruolo": "D",
     "squadra_fanta": "SACARA TEAM",
     "squadra_serie_a": "Como",
-    "probabilita_titolare": 55,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "254",
-    "nome": "Dimarco",
-    "ruolo": "D",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Inter",
     "probabilita_titolare": 55,
     "status": "ballottaggio"
   },
@@ -1098,11 +1170,11 @@
     "status": "panchina"
   },
   {
-    "id": "2167",
-    "nome": "Orsolini",
-    "ruolo": "C",
+    "id": "4871",
+    "nome": "Thuram",
+    "ruolo": "A",
     "squadra_fanta": "Joga Benito",
-    "squadra_serie_a": "Bologna",
+    "squadra_serie_a": "Inter",
     "probabilita_titolare": 55,
     "status": "ballottaggio"
   },
@@ -1112,15 +1184,6 @@
     "ruolo": "C",
     "squadra_fanta": "TETTENHAM",
     "squadra_serie_a": "Milan",
-    "probabilita_titolare": 55,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "6217",
-    "nome": "Bisseck",
-    "ruolo": "D",
-    "squadra_fanta": "TETTENHAM",
-    "squadra_serie_a": "Inter",
     "probabilita_titolare": 55,
     "status": "ballottaggio"
   },
@@ -1152,6 +1215,24 @@
     "status": "ballottaggio"
   },
   {
+    "id": "4220",
+    "nome": "Zambo Anguissa",
+    "ruolo": "C",
+    "squadra_fanta": "sup",
+    "squadra_serie_a": "Napoli",
+    "probabilita_titolare": 55,
+    "status": "panchina"
+  },
+  {
+    "id": "4159",
+    "nome": "Akanji",
+    "ruolo": "D",
+    "squadra_fanta": "sup",
+    "squadra_serie_a": "Inter",
+    "probabilita_titolare": 55,
+    "status": "ballottaggio"
+  },
+  {
     "id": "7535",
     "nome": "Fitz-Jim",
     "ruolo": "C",
@@ -1170,6 +1251,15 @@
     "status": "panchina"
   },
   {
+    "id": "6496",
+    "nome": "Bartesaghi",
+    "ruolo": "D",
+    "squadra_fanta": "TETTENHAM",
+    "squadra_serie_a": "Milan",
+    "probabilita_titolare": 50,
+    "status": "panchina"
+  },
+  {
     "id": "2137",
     "nome": "Scamacca",
     "ruolo": "A",
@@ -1177,6 +1267,24 @@
     "squadra_serie_a": "Atalanta",
     "probabilita_titolare": 50,
     "status": "panchina"
+  },
+  {
+    "id": "7071",
+    "nome": "Esposito F.P.",
+    "ruolo": "A",
+    "squadra_fanta": "Ac Picchia",
+    "squadra_serie_a": "Inter",
+    "probabilita_titolare": 45,
+    "status": "ballottaggio"
+  },
+  {
+    "id": "6967",
+    "nome": "Diao",
+    "ruolo": "A",
+    "squadra_fanta": "Ac Picchia",
+    "squadra_serie_a": "Como",
+    "probabilita_titolare": 45,
+    "status": "ballottaggio"
   },
   {
     "id": "6867",
@@ -1197,33 +1305,6 @@
     "status": "ballottaggio"
   },
   {
-    "id": "6908",
-    "nome": "Atta",
-    "ruolo": "C",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Fiorentina",
-    "probabilita_titolare": 45,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "6274",
-    "nome": "Diouf",
-    "ruolo": "C",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Inter",
-    "probabilita_titolare": 45,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "4871",
-    "nome": "Thuram",
-    "ruolo": "A",
-    "squadra_fanta": "Joga Benito",
-    "squadra_serie_a": "Inter",
-    "probabilita_titolare": 45,
-    "status": "ballottaggio"
-  },
-  {
     "id": "2832",
     "nome": "Boga",
     "ruolo": "A",
@@ -1233,20 +1314,11 @@
     "status": "ballottaggio"
   },
   {
-    "id": "7203",
-    "nome": "Jashari",
-    "ruolo": "C",
-    "squadra_fanta": "Fc Tattulu",
-    "squadra_serie_a": "Milan",
-    "probabilita_titolare": 45,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "6572",
-    "nome": "Castro S.",
-    "ruolo": "A",
-    "squadra_fanta": "Fc Tattulu",
-    "squadra_serie_a": "Roma",
+    "id": "2514",
+    "nome": "Stones",
+    "ruolo": "D",
+    "squadra_fanta": "TETTENHAM",
+    "squadra_serie_a": "Inter",
     "probabilita_titolare": 45,
     "status": "ballottaggio"
   },
@@ -1256,33 +1328,6 @@
     "ruolo": "A",
     "squadra_fanta": "sup",
     "squadra_serie_a": "Sassuolo",
-    "probabilita_titolare": 45,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "4220",
-    "nome": "Zambo Anguissa",
-    "ruolo": "C",
-    "squadra_fanta": "sup",
-    "squadra_serie_a": "Napoli",
-    "probabilita_titolare": 45,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "4159",
-    "nome": "Akanji",
-    "ruolo": "D",
-    "squadra_fanta": "sup",
-    "squadra_serie_a": "Inter",
-    "probabilita_titolare": 45,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "184",
-    "nome": "Bernardeschi",
-    "ruolo": "C",
-    "squadra_fanta": "sup",
-    "squadra_serie_a": "Bologna",
     "probabilita_titolare": 45,
     "status": "ballottaggio"
   },
@@ -1305,29 +1350,11 @@
     "status": "ballottaggio"
   },
   {
-    "id": "6967",
-    "nome": "Diao",
-    "ruolo": "A",
-    "squadra_fanta": "Ac Picchia",
-    "squadra_serie_a": "Como",
-    "probabilita_titolare": 40,
-    "status": "ballottaggio"
-  },
-  {
     "id": "5520",
     "nome": "Cambiaso",
     "ruolo": "D",
     "squadra_fanta": "Ac Picchia",
     "squadra_serie_a": "Juventus",
-    "probabilita_titolare": 40,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "2816",
-    "nome": "Di Lorenzo",
-    "ruolo": "D",
-    "squadra_fanta": "Ac Picchia",
-    "squadra_serie_a": "Napoli",
     "probabilita_titolare": 40,
     "status": "ballottaggio"
   },
@@ -1341,13 +1368,22 @@
     "status": "ballottaggio"
   },
   {
-    "id": "6202",
-    "nome": "Beukema",
+    "id": "4807",
+    "nome": "Hermoso",
     "ruolo": "D",
     "squadra_fanta": "AS CaccuRese",
-    "squadra_serie_a": "Napoli",
+    "squadra_serie_a": "Roma",
     "probabilita_titolare": 40,
-    "status": "ballottaggio"
+    "status": "panchina"
+  },
+  {
+    "id": "4317",
+    "nome": "N'Dicka",
+    "ruolo": "D",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_serie_a": "Roma",
+    "probabilita_titolare": 40,
+    "status": "panchina"
   },
   {
     "id": "2155",
@@ -1359,40 +1395,13 @@
     "status": "panchina"
   },
   {
-    "id": "6989",
-    "nome": "Tiago Gabriel",
-    "ruolo": "D",
-    "squadra_fanta": "Joga Benito",
-    "squadra_serie_a": "Lecce",
-    "probabilita_titolare": 40,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "4998",
-    "nome": "Molina N.",
-    "ruolo": "D",
-    "squadra_fanta": "Joga Benito",
-    "squadra_serie_a": "Roma",
-    "probabilita_titolare": 40,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "1870",
-    "nome": "Barella",
+    "id": "6274",
+    "nome": "Diouf",
     "ruolo": "C",
-    "squadra_fanta": "Joga Benito",
+    "squadra_fanta": "SACARA TEAM",
     "squadra_serie_a": "Inter",
     "probabilita_titolare": 40,
     "status": "ballottaggio"
-  },
-  {
-    "id": "6496",
-    "nome": "Bartesaghi",
-    "ruolo": "D",
-    "squadra_fanta": "TETTENHAM",
-    "squadra_serie_a": "Milan",
-    "probabilita_titolare": 40,
-    "status": "panchina"
   },
   {
     "id": "4994",
@@ -1409,15 +1418,6 @@
     "ruolo": "C",
     "squadra_fanta": "Fc Tattulu",
     "squadra_serie_a": "Atalanta",
-    "probabilita_titolare": 40,
-    "status": "ballottaggio"
-  },
-  {
-    "id": "2765",
-    "nome": "Odgaard",
-    "ruolo": "C",
-    "squadra_fanta": "sup",
-    "squadra_serie_a": "Bologna",
     "probabilita_titolare": 40,
     "status": "ballottaggio"
   },
@@ -1445,15 +1445,6 @@
     "ruolo": "C",
     "squadra_fanta": "SACARA TEAM",
     "squadra_serie_a": "Atalanta",
-    "probabilita_titolare": 35,
-    "status": "panchina"
-  },
-  {
-    "id": "2514",
-    "nome": "Stones",
-    "ruolo": "D",
-    "squadra_fanta": "TETTENHAM",
-    "squadra_serie_a": "Inter",
     "probabilita_titolare": 35,
     "status": "panchina"
   },
@@ -1494,15 +1485,6 @@
     "status": "in_dubbio"
   },
   {
-    "id": "2517",
-    "nome": "De Bruyne",
-    "ruolo": "C",
-    "squadra_fanta": "Ac Picchia",
-    "squadra_serie_a": "Napoli",
-    "probabilita_titolare": 5,
-    "status": "in_dubbio"
-  },
-  {
     "id": "2845",
     "nome": "Contini",
     "ruolo": "P",
@@ -1510,6 +1492,15 @@
     "squadra_serie_a": "Napoli",
     "probabilita_titolare": 5,
     "status": "panchina"
+  },
+  {
+    "id": "7554",
+    "nome": "Romero D.",
+    "ruolo": "A",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_serie_a": "Parma",
+    "probabilita_titolare": 5,
+    "status": "in_dubbio"
   },
   {
     "id": "5116",
@@ -1528,15 +1519,6 @@
     "squadra_serie_a": "Monza",
     "probabilita_titolare": 5,
     "status": "panchina"
-  },
-  {
-    "id": "2606",
-    "nome": "Modric",
-    "ruolo": "C",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Milan",
-    "probabilita_titolare": 5,
-    "status": "in_dubbio"
   },
   {
     "id": "7314",
@@ -1593,6 +1575,15 @@
     "status": "indisponibile"
   },
   {
+    "id": "2517",
+    "nome": "De Bruyne",
+    "ruolo": "C",
+    "squadra_fanta": "Ac Picchia",
+    "squadra_serie_a": "Napoli",
+    "probabilita_titolare": 0,
+    "status": "indisponibile"
+  },
+  {
     "id": "2194",
     "nome": "Calhanoglu",
     "ruolo": "C",
@@ -1616,15 +1607,6 @@
     "ruolo": "P",
     "squadra_fanta": "AS CaccuRese",
     "squadra_serie_a": "Napoli",
-    "probabilita_titolare": 0,
-    "status": "indisponibile"
-  },
-  {
-    "id": "7554",
-    "nome": "Romero D.",
-    "ruolo": "A",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_serie_a": "Parma",
     "probabilita_titolare": 0,
     "status": "indisponibile"
   },
@@ -1683,6 +1665,15 @@
     "status": "indisponibile"
   },
   {
+    "id": "6989",
+    "nome": "Tiago Gabriel",
+    "ruolo": "D",
+    "squadra_fanta": "Joga Benito",
+    "squadra_serie_a": "Lecce",
+    "probabilita_titolare": 0,
+    "status": "indisponibile"
+  },
+  {
     "id": "2120",
     "nome": "Bastoni",
     "ruolo": "D",
@@ -1706,6 +1697,15 @@
     "ruolo": "D",
     "squadra_fanta": "TETTENHAM",
     "squadra_serie_a": "Lecce",
+    "probabilita_titolare": 0,
+    "status": "indisponibile"
+  },
+  {
+    "id": "6217",
+    "nome": "Bisseck",
+    "ruolo": "D",
+    "squadra_fanta": "TETTENHAM",
+    "squadra_serie_a": "Inter",
     "probabilita_titolare": 0,
     "status": "indisponibile"
   },
