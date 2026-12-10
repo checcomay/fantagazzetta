@@ -4,10 +4,10 @@ subtitle: "Gli errori dal dischetto condannano Caccurese e Tattulu, i ragazzi di
 author: "Giampiero Macrì"
 matchday: "12ª Giornata"
 publishDate: 2026-12-08
-bestPlayer: "Zaccagni"
+bestPlayer: "Pellegrino"
 worstPlayer: "Napoli"
 bestGoal: ""
-image: ""
+image: "/images/image12.jpg"
 ---
 
 Le attese della 12esima ruotavano tutte attorno al big-match tra il Joga Benito e la Caccurese, un confronto diretto utile per capire le possibilità di un’apertura del discorso scudetto. 
