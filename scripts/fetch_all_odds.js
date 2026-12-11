@@ -19,7 +19,7 @@ const SPORT_KEY = 'soccer_italy_serie_a';
 const BASE_URL = 'https://api.the-odds-api.com/v4';
 
 // Usa una sola regione ('us') per evitare di moltiplicare il costo dei crediti per ogni mercato richiesto
-const REGIONS = 'us';
+const REGIONS = 'us,eu';
 const ODDS_FORMAT = 'decimal';
 
 // Lista dei mercati per i giocatori di movimento (Player Props)

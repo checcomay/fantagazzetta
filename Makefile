@@ -100,11 +100,6 @@ squads: ## Genera squadre e rose (da listone + CSV rose)
 	fi
 	node scripts/create_squads.js "$(QUOTES_FILE)" "$(ROSTERS_FILE)"
 
-sync-readme: ## Sincronizza i link nel README.md
-	@node scripts/sync-readme.js
-	@echo "README.md aggiornato con i dati di $(LEAGUE_NAME)"
-
-
 bets-active: ## Visualizza solo le schedine ancora in corso su Supabase
 	@echo "⏳ Recupero schedine ancora in corso..."
 	node scripts/list_bets.js --active
@@ -112,6 +107,10 @@ bets-active: ## Visualizza solo le schedine ancora in corso su Supabase
 bets-all: ## Visualizza lo storico completo di tutte le schedine
 	@echo "🎟️ Recupero storico completo di tutte le schedine..."
 	node scripts/list_bets.js --all
+
+sync-readme: ## Sincronizza i link nel README.md
+	@node scripts/sync-readme.js
+	@echo "README.md aggiornato con i dati di $(LEAGUE_NAME)"
 
 logos: ## Genera la palette colori dai loghi
 	@echo "🎨 Generazione colori dai loghi..."
