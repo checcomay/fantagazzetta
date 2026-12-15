@@ -1,6 +1,6 @@
 ---
 title: "Titolo d'nverno ipotecato, ma la Caccurese è sempre lì. Il Sacara si prende il podio"
-subtitle: "Tris a domicilio sul Tettenham per la capolista, che resta a +12 sulla Caccurese. La Caccurese resta in scia, mentre la cura Mandorino lancia il Sacara Team al terzo posto. Lautaro solleva il Real Pisellini, mentre è crisi nera per l'AC Picchia."
+subtitle: "Tris a domicilio sul Tettenham per la capolista, sempre a +12 sulla Caccurese che non molla il JB. La cura Mandorino lancia il Sacara Team al terzo posto; Lautaro risolleva il Real Pisellini, crisi nera per l'AC Picchia."
 author: "Giampiero Macrì"
 matchday: "13ª Giornata"
 publishDate: 2026-12-15
