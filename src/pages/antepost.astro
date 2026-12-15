@@ -5,7 +5,16 @@ import lastUpdates from '../data/last_updates.json';
 
 const meta = antepostData?.meta || {};
 const highlights = antepostData?.highlights || {};
-const antepostRows = antepostData?.teams || [];
+
+const antepostRows = [...(antepostData?.teams || [])].sort((a, b) => {
+  const projDiff = Number(b.projectedPoints ?? 0) - Number(a.projectedPoints ?? 0);
+  if (projDiff !== 0) return projDiff;
+
+  const fmDiff = Number(b.avgFantaPoints ?? 0) - Number(a.avgFantaPoints ?? 0);
+  if (fmDiff !== 0) return fmDiff;
+
+  return Number(b.probs?.scudetto ?? 0) - Number(a.probs?.scudetto ?? 0);
+});
 
 const rawDate = lastUpdates?.antepost || meta.generated_at;
 const formattedLastUpdate = rawDate
@@ -18,7 +27,20 @@ const formattedLastUpdate = rawDate
     })
   : 'Non disponibile';
 
-const { scudettoFavorite, top3Safe, woodenSpoonRisk } = highlights;
+const { scudettoFavorite, woodenSpoonRisk } = highlights;
+
+const top3Safe =
+  [...antepostRows]
+    .filter((row) => row.team !== scudettoFavorite?.team)
+    .sort((a, b) => {
+      const top3Diff = Number(b.probs?.top3 ?? 0) - Number(a.probs?.top3 ?? 0);
+      if (top3Diff !== 0) return top3Diff;
+
+      const projDiff = Number(b.projectedPoints ?? 0) - Number(a.projectedPoints ?? 0);
+      if (projDiff !== 0) return projDiff;
+
+      return Number(b.avgFantaPoints ?? 0) - Number(a.avgFantaPoints ?? 0);
+    })[0] || highlights.top3Safe;
 
 function getTeamLogo(teamName) {
   if (!teamName) return '/logos/default.png';
