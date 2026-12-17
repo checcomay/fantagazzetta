@@ -1,5 +1,5 @@
 ---
-title: "Titolo d'nverno ipotecato, ma la Caccurese è sempre lì. Il Sacara si prende il podio"
+title: "Titolo d'inverno ipotecato, ma la Caccurese è sempre lì. Il Sacara si prende il podio"
 subtitle: "Tris a domicilio sul Tettenham per la capolista, sempre a +12 sulla Caccurese che non molla il JB. La cura Mandorino lancia il Sacara Team al terzo posto; Lautaro risolleva il Real Pisellini, crisi nera per l'AC Picchia."
 author: "Giampiero Macrì"
 matchday: "13ª Giornata"

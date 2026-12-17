@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T14:25:56.802Z",
+    "generated_at": "2026-12-17T13:22:45.361Z",
     "simulations": 10000,
     "played_rounds": 13,
     "total_rounds": 36,
@@ -9,15 +9,15 @@
     "num_teams": 8,
     "league_mean": 72.6,
     "league_std": 8.8,
-    "xfm_used": false,
-    "xfm_validation_reason": "xFMs.json (2026-12-11T10:38:32.273Z) è precedente all'ultimo aggiornamento calendario (2026-12-15T14:22:42.911Z): riferito alla giornata appena giocata"
+    "xfm_used": true,
+    "xfm_validation_reason": "xFMs.json valido e aggiornato per la 14ª giornata"
   },
   "highlights": {
     "scudettoFavorite": {
       "team": "Joga Benito",
       "currentPoints": 37,
       "avgFantaPoints": 81.5,
-      "projectedPoints": 84.6,
+      "projectedPoints": 82.2,
       "expectedRank": 1,
       "probs": {
         "scudetto": 99.4,
@@ -34,7 +34,7 @@
       "team": "Joga Benito",
       "currentPoints": 37,
       "avgFantaPoints": 81.5,
-      "projectedPoints": 84.6,
+      "projectedPoints": 82.2,
       "expectedRank": 1,
       "probs": {
         "scudetto": 99.4,
@@ -51,17 +51,17 @@
       "team": "sup",
       "currentPoints": 10,
       "avgFantaPoints": 69.4,
-      "projectedPoints": 36.4,
-      "expectedRank": 6.9,
+      "projectedPoints": 37.7,
+      "expectedRank": 6.8,
       "probs": {
         "scudetto": 0,
-        "top3": 1.8,
-        "last": 41.2
+        "top3": 2.7,
+        "last": 39.5
       },
       "odds": {
         "scudetto": "1000",
-        "top3": "52",
-        "last": "2.25"
+        "top3": "34",
+        "last": "2.35"
       }
     }
   },
@@ -70,7 +70,7 @@
       "team": "Joga Benito",
       "currentPoints": 37,
       "avgFantaPoints": 81.5,
-      "projectedPoints": 84.6,
+      "projectedPoints": 82.2,
       "expectedRank": 1,
       "probs": {
         "scudetto": 99.4,
@@ -87,15 +87,15 @@
       "team": "AS CaccuRese",
       "currentPoints": 25,
       "avgFantaPoints": 75,
-      "projectedPoints": 61.4,
-      "expectedRank": 2.2,
+      "projectedPoints": 59.7,
+      "expectedRank": 2.3,
       "probs": {
         "scudetto": 0.6,
-        "top3": 95.4,
+        "top3": 92.3,
         "last": 0
       },
       "odds": {
-        "scudetto": "155",
+        "scudetto": "150",
         "top3": "1.02",
         "last": "1000"
       }
@@ -104,51 +104,51 @@
       "team": "Fc Tattulu",
       "currentPoints": 16,
       "avgFantaPoints": 72.5,
-      "projectedPoints": 47.7,
-      "expectedRank": 4.3,
+      "projectedPoints": 47.9,
+      "expectedRank": 4.4,
       "probs": {
         "scudetto": 0,
-        "top3": 35,
-        "last": 2.2
+        "top3": 34.3,
+        "last": 3.2
       },
       "odds": {
         "scudetto": "1000",
-        "top3": "2.65",
-        "last": "41"
+        "top3": "2.7",
+        "last": "29"
       }
     },
     {
       "team": "SACARA TEAM",
       "currentPoints": 18,
       "avgFantaPoints": 70.8,
-      "projectedPoints": 46.8,
-      "expectedRank": 4.6,
+      "projectedPoints": 47.4,
+      "expectedRank": 4.5,
       "probs": {
         "scudetto": 0,
-        "top3": 26.8,
-        "last": 3.5
+        "top3": 29.9,
+        "last": 4
       },
       "odds": {
         "scudetto": "1000",
-        "top3": "3.5",
-        "last": "26"
+        "top3": "3.1",
+        "last": "23"
       }
     },
     {
       "team": "TETTENHAM",
       "currentPoints": 16,
       "avgFantaPoints": 71.8,
-      "projectedPoints": 46.8,
-      "expectedRank": 4.5,
+      "projectedPoints": 46.7,
+      "expectedRank": 4.7,
       "probs": {
         "scudetto": 0,
-        "top3": 28.9,
-        "last": 3.6
+        "top3": 26.8,
+        "last": 4.9
       },
       "odds": {
         "scudetto": "1000",
-        "top3": "3.2",
-        "last": "25"
+        "top3": "3.5",
+        "last": "19"
       }
     },
     {
@@ -156,50 +156,50 @@
       "currentPoints": 14,
       "avgFantaPoints": 70.2,
       "projectedPoints": 42.4,
-      "expectedRank": 5.6,
+      "expectedRank": 5.7,
       "probs": {
         "scudetto": 0,
-        "top3": 10,
-        "last": 11.5
+        "top3": 10.1,
+        "last": 15.3
       },
       "odds": {
         "scudetto": "1000",
         "top3": "9.25",
-        "last": "8"
+        "last": "6"
       }
     },
     {
       "team": "Ac Picchia",
       "currentPoints": 11,
       "avgFantaPoints": 69.3,
-      "projectedPoints": 36.9,
-      "expectedRank": 6.8,
+      "projectedPoints": 38.8,
+      "expectedRank": 6.6,
       "probs": {
         "scudetto": 0,
-        "top3": 2.2,
-        "last": 37.9
+        "top3": 3.9,
+        "last": 33
       },
       "odds": {
         "scudetto": "1000",
-        "top3": "42",
-        "last": "2.45"
+        "top3": "23.5",
+        "last": "2.8"
       }
     },
     {
       "team": "sup",
       "currentPoints": 10,
       "avgFantaPoints": 69.4,
-      "projectedPoints": 36.4,
-      "expectedRank": 6.9,
+      "projectedPoints": 37.7,
+      "expectedRank": 6.8,
       "probs": {
         "scudetto": 0,
-        "top3": 1.8,
-        "last": 41.2
+        "top3": 2.7,
+        "last": 39.5
       },
       "odds": {
         "scudetto": "1000",
-        "top3": "52",
-        "last": "2.25"
+        "top3": "34",
+        "last": "2.35"
       }
     }
   ]
