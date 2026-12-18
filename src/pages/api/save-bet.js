@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { sendEmail } from '../../../scripts/utils/mailer.js';
+import oddsPromos from '../../data/odds_promo.json';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -48,6 +49,10 @@ export async function POST({ request }) {
     const cleanEmail = email.trim().toLowerCase();
     const stake = Number(bet.puntata) || 10;
 
+    if (isNaN(stake) || stake <= 0) {
+      return new Response(JSON.stringify({ error: 'Puntata non valida.' }), { status: 400 });
+    }
+
     // Recupera l'utente
     const { data: userRecord, error: fetchError } = await supabase
       .from('iscritti')
@@ -58,16 +63,32 @@ export async function POST({ request }) {
     if (fetchError) throw fetchError;
 
     // Se l'utente non esiste, parte con 100 crediti
-    let currentCredits = userRecord?.credits !== undefined && userRecord?.credits !== null 
-      ? Number(userRecord.credits) 
+    let currentCredits = userRecord?.credits !== undefined && userRecord?.credits !== null
+      ? Number(userRecord.credits)
       : 100;
 
     // Controllo disponibilità crediti
     if (currentCredits < stake) {
-      return new Response(JSON.stringify({ 
-        error: `Crediti insufficienti! Hai a disposizione solo ${currentCredits} crediti.` 
+      return new Response(JSON.stringify({
+        error: `Crediti insufficienti! Hai a disposizione solo ${currentCredits} crediti.`
       }), { status: 400 });
     }
+
+    // Verifica promozione attiva lato server per la giornata corrente
+    const activePromo =
+      giornata_lega !== null && giornata_lega !== undefined
+        ? (oddsPromos || []).find(
+            (p) =>
+              p.active === true &&
+              Number(p.round) === Number(giornata_lega) &&
+              Number(p.multiplier) > 1
+          ) || null
+        : null;
+
+    const promoMultiplier = activePromo ? Number(activePromo.multiplier) : 1;
+    const totalOdd = Number(bet.moltiplicatore_totale) || 1;
+    const baseWin = Number((stake * totalOdd).toFixed(2));
+    const potentialWin = Number((baseWin * promoMultiplier).toFixed(2));
 
     // Decurta la puntata
     const newCredits = Number((currentCredits - stake).toFixed(2));
@@ -78,8 +99,11 @@ export async function POST({ request }) {
       data_giocata: new Date().toISOString(),
       giornata_lega: giornata_lega || null,
       puntata: stake,
-      moltiplicatore_totale: bet.moltiplicatore_totale,
-      potenziale_vincita: Number((stake * bet.moltiplicatore_totale).toFixed(2)),
+      moltiplicatore_totale: totalOdd,
+      vincita_base: baseWin,
+      potenziale_vincita: potentialWin,
+      promo_moltiplicatore: promoMultiplier,
+      promo_titolo: activePromo ? (activePromo.title || null) : null,
       status: 'in_corso',
       pagata: false,
       selections: bet.selections
@@ -101,7 +125,6 @@ export async function POST({ request }) {
     // INVIO EMAIL
     const isFirstTime = !userRecord || (currentBets.length === 0);
 
-    // Costruisci le righe HTML degli eventi giocati
     const itemsHtml = bet.selections.map(s => `
       <tr style="border-bottom: 1px solid #eee;">
         <td style="padding: 8px 0; font-weight: bold; color: #111;">${s.match}</td>
@@ -116,6 +139,28 @@ export async function POST({ request }) {
       </div>
     ` : '';
 
+    const promoReceiptNotice = activePromo ? `
+      <div style="background-color: #1e272e; border-left: 4px solid #f39c12; color: #fff; padding: 10px 12px; border-radius: 6px; margin-bottom: 14px; font-size: 0.85rem;">
+        <span style="background: #f39c12; color: #111; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-right: 6px;">${activePromo.badge || `🔥 ${promoMultiplier}X`}</span>
+        <strong>${activePromo.title || `Promozione ${promoMultiplier}X attiva!`}</strong>
+      </div>
+    ` : '';
+
+    const payoutRowHtml = activePromo
+      ? `
+        <div style="color: #27ae60; font-size: 1.05rem; margin-top: 6px;">
+          Potenziale vincita:
+          <span style="text-decoration: line-through; color: #888; font-size: 0.9rem; margin-right: 6px;">${baseWin.toFixed(2)} cr</span>
+          <span style="background: #f39c12; color: #111; font-size: 0.72rem; font-weight: bold; padding: 2px 5px; border-radius: 4px; margin-right: 4px;">${promoMultiplier}X</span>
+          <strong>${potentialWin.toFixed(2)} crediti</strong>
+        </div>
+      `
+      : `
+        <div style="color: #27ae60; font-size: 1.05rem; margin-top: 4px;">
+          Potenziale vincita: <strong>${potentialWin.toFixed(2)} crediti</strong>
+        </div>
+      `;
+
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #222; border: 1px solid #e0e0e0; border-radius: 8px; padding: 24px;">
         <h2 style="color: #111; margin-top: 0; text-transform: uppercase; border-bottom: 2px solid #111; padding-bottom: 10px;">
@@ -126,6 +171,7 @@ export async function POST({ request }) {
         
         <div style="background: #f8f9fa; border: 1px dashed #ccc; border-radius: 6px; padding: 16px; margin: 20px 0;">
           <h3 style="margin-top: 0; font-size: 1rem; color: #444;">RICEVUTA GIOCATA</h3>
+          ${promoReceiptNotice}
           <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
             <thead>
               <tr style="border-bottom: 2px solid #ddd; text-align: left; color: #777;">
@@ -141,8 +187,8 @@ export async function POST({ request }) {
           
           <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 0.92rem;">
             <div>Puntata: <strong>${stake} crediti</strong></div>
-            <div>Quota Totale: <strong>${bet.moltiplicatore_totale}</strong></div>
-            <div style="color: #27ae60; font-size: 1.05rem; margin-top: 4px;">Potenziale vincita: <strong>${(stake * bet.moltiplicatore_totale).toFixed(2)} crediti</strong></div>
+            <div>Quota Totale: <strong>${totalOdd.toFixed(2)}</strong></div>
+            ${payoutRowHtml}
           </div>
         </div>
 
@@ -153,16 +199,17 @@ export async function POST({ request }) {
       </div>
     `;
 
-    // Invio asincrono senza bloccare la risposta HTTP
     await sendEmail({
       to: cleanEmail,
       subject: `🎟️ Ricevuta schedina #${newBetEntry.id.slice(0, 8)} - La Fantagazzetta di Macrì`,
       html: emailHtml
     });
 
-    return new Response(JSON.stringify({ 
+    return new Response(JSON.stringify({
       message: 'Schedina giocata con successo!',
-      newCredits: newCredits
+      newCredits,
+      potenziale_vincita: potentialWin,
+      promo_moltiplicatore: promoMultiplier
     }), { status: 200 });
 
   } catch (err) {

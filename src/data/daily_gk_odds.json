@@ -1,17 +1,31 @@
 [
   {
-    "id": "5841",
-    "nome": "Svilar",
-    "squadra_fanta": "TETTENHAM",
-    "squadra_reale": "Roma",
-    "prezzo_acquisto": 42,
-    "avversario": "Juventus",
-    "in_casa": true,
-    "prob_0_gol_subiti": 42,
+    "id": "5116",
+    "nome": "Martinez Jo.",
+    "squadra_fanta": "SACARA TEAM",
+    "squadra_reale": "Inter",
+    "prezzo_acquisto": 67,
+    "avversario": "Lecce",
+    "in_casa": false,
+    "prob_0_gol_subiti": 47,
     "prob_1_gol_subito": 25,
     "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 13,
-    "malus_gol_atteso": 1.07
+    "prob_3_piu_gol_subiti": 8,
+    "malus_gol_atteso": 0.91
+  },
+  {
+    "id": "2814",
+    "nome": "Provedel",
+    "squadra_fanta": "Joga Benito",
+    "squadra_reale": "Inter",
+    "prezzo_acquisto": 2,
+    "avversario": "Lecce",
+    "in_casa": false,
+    "prob_0_gol_subiti": 47,
+    "prob_1_gol_subito": 25,
+    "prob_2_gol_subiti": 20,
+    "prob_3_piu_gol_subiti": 8,
+    "malus_gol_atteso": 0.91
   },
   {
     "id": "2521",
@@ -28,27 +42,13 @@
     "malus_gol_atteso": 1.1
   },
   {
-    "id": "5116",
-    "nome": "Martinez Jo.",
-    "squadra_fanta": "SACARA TEAM",
-    "squadra_reale": "Inter",
-    "prezzo_acquisto": 67,
-    "avversario": "Lecce",
-    "in_casa": false,
-    "prob_0_gol_subiti": 41,
-    "prob_1_gol_subito": 25,
-    "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 14,
-    "malus_gol_atteso": 1.1
-  },
-  {
-    "id": "2814",
-    "nome": "Provedel",
-    "squadra_fanta": "Joga Benito",
-    "squadra_reale": "Inter",
-    "prezzo_acquisto": 2,
-    "avversario": "Lecce",
-    "in_casa": false,
+    "id": "5841",
+    "nome": "Svilar",
+    "squadra_fanta": "TETTENHAM",
+    "squadra_reale": "Roma",
+    "prezzo_acquisto": 42,
+    "avversario": "Juventus",
+    "in_casa": true,
     "prob_0_gol_subiti": 41,
     "prob_1_gol_subito": 25,
     "prob_2_gol_subiti": 20,
@@ -70,6 +70,20 @@
     "malus_gol_atteso": 1.16
   },
   {
+    "id": "6462",
+    "nome": "Okoye",
+    "squadra_fanta": "Fc Tattulu",
+    "squadra_reale": "Udinese",
+    "prezzo_acquisto": 22,
+    "avversario": "Genoa",
+    "in_casa": false,
+    "prob_0_gol_subiti": 38,
+    "prob_1_gol_subito": 25,
+    "prob_2_gol_subiti": 20,
+    "prob_3_piu_gol_subiti": 17,
+    "malus_gol_atteso": 1.19
+  },
+  {
     "id": "7332",
     "nome": "Bijlow",
     "squadra_fanta": "Fc Tattulu",
@@ -84,20 +98,6 @@
     "malus_gol_atteso": 1.23
   },
   {
-    "id": "6462",
-    "nome": "Okoye",
-    "squadra_fanta": "Fc Tattulu",
-    "squadra_reale": "Udinese",
-    "prezzo_acquisto": 22,
-    "avversario": "Genoa",
-    "in_casa": false,
-    "prob_0_gol_subiti": 37,
-    "prob_1_gol_subito": 25,
-    "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 18,
-    "malus_gol_atteso": 1.23
-  },
-  {
     "id": "4236",
     "nome": "Muric",
     "squadra_fanta": "Ac Picchia",
@@ -105,11 +105,11 @@
     "prezzo_acquisto": 12,
     "avversario": "Parma",
     "in_casa": true,
-    "prob_0_gol_subiti": 36,
+    "prob_0_gol_subiti": 35,
     "prob_1_gol_subito": 25,
     "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 19,
-    "malus_gol_atteso": 1.26
+    "prob_3_piu_gol_subiti": 20,
+    "malus_gol_atteso": 1.29
   },
   {
     "id": "4312",
@@ -119,11 +119,11 @@
     "prezzo_acquisto": 56,
     "avversario": "Como",
     "in_casa": true,
-    "prob_0_gol_subiti": 33,
+    "prob_0_gol_subiti": 34,
     "prob_1_gol_subito": 25,
     "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 22,
-    "malus_gol_atteso": 1.35
+    "prob_3_piu_gol_subiti": 21,
+    "malus_gol_atteso": 1.32
   },
   {
     "id": "2815",
@@ -133,11 +133,11 @@
     "prezzo_acquisto": 1,
     "avversario": "Como",
     "in_casa": true,
-    "prob_0_gol_subiti": 33,
+    "prob_0_gol_subiti": 34,
     "prob_1_gol_subito": 25,
     "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 22,
-    "malus_gol_atteso": 1.35
+    "prob_3_piu_gol_subiti": 21,
+    "malus_gol_atteso": 1.32
   },
   {
     "id": "6966",
@@ -210,48 +210,6 @@
     "malus_gol_atteso": 1.45
   },
   {
-    "id": "2845",
-    "nome": "Contini",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_reale": "Napoli",
-    "prezzo_acquisto": 1,
-    "avversario": "Atalanta BC",
-    "in_casa": false,
-    "prob_0_gol_subiti": 25,
-    "prob_1_gol_subito": 25,
-    "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 30,
-    "malus_gol_atteso": 1.61
-  },
-  {
-    "id": "2170",
-    "nome": "Milinkovic-Savic V.",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_reale": "Napoli",
-    "prezzo_acquisto": 2,
-    "avversario": "Atalanta BC",
-    "in_casa": false,
-    "prob_0_gol_subiti": 25,
-    "prob_1_gol_subito": 25,
-    "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 30,
-    "malus_gol_atteso": 1.61
-  },
-  {
-    "id": "572",
-    "nome": "Meret",
-    "squadra_fanta": "AS CaccuRese",
-    "squadra_reale": "Napoli",
-    "prezzo_acquisto": 51,
-    "avversario": "Atalanta BC",
-    "in_casa": false,
-    "prob_0_gol_subiti": 25,
-    "prob_1_gol_subito": 25,
-    "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 30,
-    "malus_gol_atteso": 1.61
-  },
-  {
     "id": "4431",
     "nome": "Carnesecchi",
     "squadra_fanta": "TETTENHAM",
@@ -264,6 +222,62 @@
     "prob_2_gol_subiti": 20,
     "prob_3_piu_gol_subiti": 30,
     "malus_gol_atteso": 1.61
+  },
+  {
+    "id": "6662",
+    "nome": "Corvi",
+    "squadra_fanta": "sup",
+    "squadra_reale": "Parma",
+    "prezzo_acquisto": 10,
+    "avversario": "Sassuolo",
+    "in_casa": false,
+    "prob_0_gol_subiti": 25,
+    "prob_1_gol_subito": 25,
+    "prob_2_gol_subiti": 20,
+    "prob_3_piu_gol_subiti": 30,
+    "malus_gol_atteso": 1.61
+  },
+  {
+    "id": "2845",
+    "nome": "Contini",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_reale": "Napoli",
+    "prezzo_acquisto": 1,
+    "avversario": "Atalanta BC",
+    "in_casa": false,
+    "prob_0_gol_subiti": 24,
+    "prob_1_gol_subito": 25,
+    "prob_2_gol_subiti": 20,
+    "prob_3_piu_gol_subiti": 31,
+    "malus_gol_atteso": 1.64
+  },
+  {
+    "id": "2170",
+    "nome": "Milinkovic-Savic V.",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_reale": "Napoli",
+    "prezzo_acquisto": 2,
+    "avversario": "Atalanta BC",
+    "in_casa": false,
+    "prob_0_gol_subiti": 24,
+    "prob_1_gol_subito": 25,
+    "prob_2_gol_subiti": 20,
+    "prob_3_piu_gol_subiti": 31,
+    "malus_gol_atteso": 1.64
+  },
+  {
+    "id": "572",
+    "nome": "Meret",
+    "squadra_fanta": "AS CaccuRese",
+    "squadra_reale": "Napoli",
+    "prezzo_acquisto": 51,
+    "avversario": "Atalanta BC",
+    "in_casa": false,
+    "prob_0_gol_subiti": 24,
+    "prob_1_gol_subito": 25,
+    "prob_2_gol_subiti": 20,
+    "prob_3_piu_gol_subiti": 31,
+    "malus_gol_atteso": 1.64
   },
   {
     "id": "6482",
@@ -280,20 +294,6 @@
     "malus_gol_atteso": 1.64
   },
   {
-    "id": "6662",
-    "nome": "Corvi",
-    "squadra_fanta": "sup",
-    "squadra_reale": "Parma",
-    "prezzo_acquisto": 10,
-    "avversario": "Sassuolo",
-    "in_casa": false,
-    "prob_0_gol_subiti": 24,
-    "prob_1_gol_subito": 25,
-    "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 31,
-    "malus_gol_atteso": 1.64
-  },
-  {
     "id": "4964",
     "nome": "Vicario",
     "squadra_fanta": "Real Pisellini Cf",
@@ -301,11 +301,11 @@
     "prezzo_acquisto": 13,
     "avversario": "AS Roma",
     "in_casa": false,
-    "prob_0_gol_subiti": 23,
+    "prob_0_gol_subiti": 21,
     "prob_1_gol_subito": 25,
     "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 32,
-    "malus_gol_atteso": 1.67
+    "prob_3_piu_gol_subiti": 34,
+    "malus_gol_atteso": 1.74
   },
   {
     "id": "7603",
@@ -315,11 +315,11 @@
     "prezzo_acquisto": 1,
     "avversario": "AS Roma",
     "in_casa": false,
-    "prob_0_gol_subiti": 23,
+    "prob_0_gol_subiti": 21,
     "prob_1_gol_subito": 25,
     "prob_2_gol_subiti": 20,
-    "prob_3_piu_gol_subiti": 32,
-    "malus_gol_atteso": 1.67
+    "prob_3_piu_gol_subiti": 34,
+    "malus_gol_atteso": 1.74
   },
   {
     "id": "2134",

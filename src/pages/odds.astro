@@ -4,6 +4,7 @@ import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import calendarData from '../data/calendar.json';
 import xFMsData from '../data/xFMs.json';
+import oddsPromos from '../data/odds_promo.json';
 import lastUpdates from '../data/last_updates.json';
 
 // 0. FINESTRA TEMPORALE BLOCCO QUOTE (The Odds API)
@@ -59,6 +60,19 @@ const teamXfmMap = new Map();
 for (const team of xFMsData) {
   teamXfmMap.set(team.fantasy_team.toLowerCase().trim(), team);
 }
+
+// CONTROLLO PROMOZIONE ATTIVA PER LA GIORNATA CORRENTE
+const currentRoundNumber = nextRoundObj?.round ?? null;
+
+const activePromo =
+  (oddsPromos || []).find(
+    (p) =>
+      p.active === true &&
+      Number(p.round) === Number(currentRoundNumber) &&
+      Number(p.multiplier) > 1
+  ) || null;
+
+const promoMultiplier = activePromo ? Number(activePromo.multiplier) : 1;
 
 // 3. ESTRAZIONE FORMAZIONE E PUNTEGGIO OTTIMIZZATO
 function getTeamProjectedScore(teamData) {
@@ -365,6 +379,17 @@ const topGoalkeepers = getTopByRole('P', 3);
       -->
     </div>
 
+    {activePromo && (
+      <div class="promo-banner" role="region" aria-label="Promozione attiva">
+        <div class="promo-banner-badge">{activePromo.badge || `🔥 ${promoMultiplier}X`}</div>
+        <div class="promo-banner-content">
+          <strong class="promo-banner-title">{activePromo.title}</strong>
+          <p class="promo-banner-desc">{activePromo.description}</p>
+        </div>
+        <div class="promo-banner-round">Valida solo per la giornata {activePromo.round}</div>
+      </div>
+    )}
+
     <!-- BANNER BLOCCO QUOTE (QUANDO CHIUSO O LIVE) -->
     <div id="betting-locked-banner" class="locked-banner" style="display: none;">
       <div class="locked-icon">🔒</div>
@@ -412,7 +437,11 @@ const topGoalkeepers = getTopByRole('P', 3);
 
           <div class="summary-row">
             <span>Potenziale vincita:</span>
-            <strong id="summary-win" class="highlight-win">10.00 crediti</strong>
+            <div class="payout-values">
+              <span id="summary-base-win" class="base-win-strikethrough" style="display: none;"></span>
+              <span id="summary-promo-badge" class="promo-inline-badge" style="display: none;"></span>
+              <strong id="summary-win" class="highlight-win">10.00 crediti</strong>
+            </div>
           </div>
 
           <div class="user-email-section">
@@ -750,7 +779,7 @@ const topGoalkeepers = getTopByRole('P', 3);
   </div>
 </BaseLayout>
 
-<script define:vars={{ bettingWindow, nextRoundObj }}>
+<script define:vars={{ bettingWindow, nextRoundObj, activePromo, promoMultiplier }}>
   function formatItalianDateTime(isoString) {
     if (!isoString) return '';
     return new Date(isoString).toLocaleString('it-IT', {
@@ -858,6 +887,12 @@ const topGoalkeepers = getTopByRole('P', 3);
   const summaryBlock = document.getElementById('slip-summary');
   const summaryMultiplier = document.getElementById('summary-multiplier');
   const summaryWin = document.getElementById('summary-win');
+
+  const summaryBaseWin = document.getElementById('summary-base-win');
+  const summaryPromoBadge = document.getElementById('summary-promo-badge');
+  const EFFECTIVE_PROMO_MULT = Number(promoMultiplier || 1);
+  const HAS_ACTIVE_PROMO = EFFECTIVE_PROMO_MULT > 1;
+
   const stakeInput = document.getElementById('bet-stake');
   const emailInput = document.getElementById('bettor-email');
   const submitBtn = document.getElementById('submit-bet-btn');
@@ -947,8 +982,22 @@ const topGoalkeepers = getTopByRole('P', 3);
     if (summaryMultiplier) summaryMultiplier.textContent = formattedOdd;
 
     const currentStake = Math.max(1, parseFloat(stakeInput?.value || 10));
-    const winAmount = (totalOdd * currentStake).toFixed(2);
-    if (summaryWin) summaryWin.textContent = `${winAmount} crediti`;
+    const baseWin = totalOdd * currentStake;
+    const finalWin = baseWin * EFFECTIVE_PROMO_MULT;
+
+    if (summaryWin) summaryWin.textContent = `${finalWin.toFixed(2)} crediti`;
+
+    if (summaryBaseWin && summaryPromoBadge) {
+      if (HAS_ACTIVE_PROMO) {
+        summaryBaseWin.textContent = `${baseWin.toFixed(2)} cr`;
+        summaryBaseWin.style.display = 'inline';
+        summaryPromoBadge.textContent = activePromo?.badge || `🔥 ${EFFECTIVE_PROMO_MULT}X`;
+        summaryPromoBadge.style.display = 'inline-block';
+      } else {
+        summaryBaseWin.style.display = 'none';
+        summaryPromoBadge.style.display = 'none';
+      }
+    }
 
     itemsList.innerHTML = selectedBets.map((item, idx) => `
       <div class="slip-item-row">
@@ -999,13 +1048,21 @@ const topGoalkeepers = getTopByRole('P', 3);
     submitBtn.textContent = 'Salvataggio in corso...';
     if (feedback) feedback.textContent = '';
 
+    const totalOddVal = parseFloat(summaryMultiplier?.textContent || '1.00');
+    const baseWinVal = Number((stake * totalOddVal).toFixed(2));
+    const finalWinVal = Number((baseWinVal * EFFECTIVE_PROMO_MULT).toFixed(2));
+
     const payload = {
       email,
       giornata_lega: nextRoundObj ? nextRoundObj.round : null,
       giornata_serie_a: nextRoundObj ? nextRoundObj.serie_a_round : null,
       bet: {
         puntata: stake,
-        moltiplicatore_totale: parseFloat(summaryMultiplier?.textContent || '1.00'),
+        moltiplicatore_totale: totalOddVal,
+        vincita_base: baseWinVal,
+        potenziale_vincita: finalWinVal,
+        promo_moltiplicatore: EFFECTIVE_PROMO_MULT,
+        promo_titolo: HAS_ACTIVE_PROMO ? (activePromo?.title || null) : null,
         selections: selectedBets
       }
     };
@@ -1172,6 +1229,9 @@ const topGoalkeepers = getTopByRole('P', 3);
                 <div class="history-card-footer">
                   <div class="win-box">
                     <span>Potenziale vincita:</span>
+                    ${b.promo_moltiplicatore > 1
+                      ? `<span class="promo-inline-badge">🔥 PROMO ${b.promo_moltiplicatore}X</span>`
+                      : ''}
                     <strong class="win-val">${Number(b.potenziale_vincita).toFixed(2)} crediti</strong>
                   </div>
                   ${b.status === 'vinta' ? '<span class="won-payout-tag">🎉 Vincita accreditata sul conto</span>' : ''}
@@ -2030,5 +2090,91 @@ const topGoalkeepers = getTopByRole('P', 3);
     color: #f39c12;
     font-weight: 900;
     font-size: 1.1rem;
+  }
+
+  /* BANNER PROMOZIONE GIORNATA */
+  .promo-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, #1e272e 0%, #2c3e50 60%, #7b241c 100%);
+    color: #fff;
+    border-left: 6px solid #f39c12;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin: 0 0 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  }
+  .promo-banner-badge {
+    background: #f39c12;
+    color: #111;
+    font-weight: 900;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+  }
+  .promo-banner-content {
+    flex: 1;
+    min-width: 220px;
+  }
+  .promo-banner-title {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #f9e79f;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .promo-banner-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #ecf0f1;
+    line-height: 1.4;
+  }
+  .promo-banner-round {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* VINCITA POTENZIATA NELLA SCHEDINA E NELLO STORICO */
+  .payout-values {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .base-win-strikethrough {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 0.85rem;
+  }
+  .promo-inline-badge {
+    background: #f39c12;
+    color: #111;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    margin: 0 4px;
+  }
+
+  @media (max-width: 680px) {
+    .promo-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 14px 16px;
+    }
   }
 </style>
