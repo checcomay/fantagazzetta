@@ -4,8 +4,8 @@ subtitle: "La banda di CheccoMay tocca quota 40 prima della sosta; cade la Caccu
 author: "Giampiero Macrì"
 matchday: "14ª Giornata"
 publishDate: 2026-12-21
-bestPlayer: ""
-worstPlayer: ""
+bestPlayer: "Barella"
+worstPlayer: "Malen"
 bestGoal: ""
 image: "/images/image14b.jpeg"
 ---
@@ -18,7 +18,8 @@ La zampata nel finale di Varela — a gennaio sarà Napoli o Premier? — porta 
 ![Festa JB](/images/image14.jpeg)
 *Il presidente del Joga Benito esulta con i tifosi dopo il 4-3: gli oroverdi chiudono il girone d’andata da campione d’inverno, tra applausi e voci di mercato.*
 
-Cede il passo la Caccurese (25) sul campo dei Sup (13) sotto i colpi di Pulisic e Frattesi. In ombra il bomber Malen; si salvano solo Zaniolo e Pellegrino. 
+Cede il passo la Caccurese (25) sul campo dei Sup (13) sotto i colpi di Pulisic e Frattesi. 
+In ombra il bomber Malen; si salvano solo Zaniolo e Pellegrino. 
 Mister Alvini, dopo aver regalato tanto spettacolo, deve iniziare a guardarsi alle spalle — il Sacara Team si conferma in zona Champions a quota 21 — e forse mettere in soffitta i sogni scudetto.
 
 ![Festa ST](/images/image14b.jpeg)
