@@ -8,7 +8,6 @@ FANTACULO_URL   := $(shell node -p "require('./league.config.json').links.fantac
 
 # File statici da scaricare
 QUOTES_FILE   := $(DOWNLOADS)/Quotazioni_Fantacalcio_Stagione_2026_27.xlsx
-STATS_FILE    := $(DOWNLOADS)/league-players.csv
 RANKING_FILE  := $(DOWNLOADS)/Classifica_Campionato-2026-27.xlsx
 CALENDAR_FILE := $(DOWNLOADS)/Calendario_Campionato-2026-27.xlsx
 
@@ -26,14 +25,9 @@ ROSTERS_FILE := $(shell ls -t $(DOWNLOADS)/\'fantamacri-26-27_rosters_*.csv 2>/d
 update-all: stats ranking calendar bets antepost ## [DEFAULT] Aggiorna stats, classifica, calendario e schedine
 	@echo "✅ Tutti i dati della lega Fantamacrì sono stati aggiornati con successo!"
 
-stats: ## Aggiorna statistiche giocatori da Understat
-	@echo "📊 Assegnazione statistiche ai giocatori..."
-	@if [ ! -f "$(STATS_FILE)" ]; then \
-		echo "❌ Errore: File $(STATS_FILE) statistiche mancante."; \
-		echo "👉 Scaricalo da: https://understat.com/league/Serie_A (in fondo alla pagina, CSV)"; \
-		exit 1; \
-	fi
-	node scripts/assign_player_stats.js "$(STATS_FILE)"
+stats: ## Aggiorna statistiche giocatori da FotMob (automatico)
+	@echo "📊 Scaricamento e assegnazione statistiche giocatori da FotMob..."
+	node scripts/assign_player_stats.js
 
 ranking: ## Aggiorna la classifica ufficiale
 	@echo "🏆 Aggiornamento della classifica..."
@@ -131,7 +125,6 @@ git: ## Add, commit e push su main (usa M="messaggio")
 clean-downloads: ## Rimuove i vecchi file CSV/XLSX da Downloads
 	@echo "🧹 Pulizia dei vecchi file CSV/XLSX in $(DOWNLOADS)..."
 	rm -f $(DOWNLOADS)/\'fantamacri-26-27_rosters_*.csv
-	rm -f $(DOWNLOADS)/league-players*.csv
 	rm -f $(DOWNLOADS)/Classifica_Campionato*.xlsx
 	rm -f $(DOWNLOADS)/Quotazioni_Fantacalcio*.xlsx
 	rm -f $(DOWNLOADS)/Calendario_Campionato*.xlsx

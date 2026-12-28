@@ -68,14 +68,19 @@ node scripts/create_squads.js ~/Downloads/Quotazioni_Fantacalcio_Stagione_2026_2
 node scripts/ranking_reader.js ~/Downloads/Classifica_Campionato-2026-27.xlsx
 ```
 
-### 📊 3. Aggiornare le statistiche dei giocatori (Understat)
+### 📊 3. Aggiornare le statistiche dei giocatori (FotMob)
 
 * **Quando eseguirlo:** Il martedì dopo la conclusione di tutte le partite del turno di Serie A.
-* **Sorgente:** [Statistiche Serie A - Understat](https://understat.com/league/Serie_A) (in fondo alla tabella clicca "Download CSV").
+* **Sorgente:** [Statistiche Serie A - FotMob](https://www.fotmob.com/it/leagues/55/stats/serie) (estrazione automatica dai feed JSON di FotMob).
 * **Comando:**
 ```bash
-node scripts/assign_player_stats.js ~/Downloads/league-players.csv
+node scripts/assign_player_stats.js
 ```
+*Output:* `src/data/player_stats.json`.
+
+> (In alternativa esegui `make stats`. 
+> Per forzare un ID stagione specifico:
+> `node scripts/assign_player_stats.js --season=36072`.
 
 ### 🗓️ 4. Inserimento del calendario di lega
 
